@@ -1,0 +1,25 @@
+# Explicit f64 -> i32 policies. Keep the adjustment in f64 so the
+# final checked cast detects overflow before an integer can wrap.
+morphism trunc_i32(x:f64):i32 {
+    return i32(x)
+}
+
+morphism floor_i32(x:f64):i32 {
+    let n = f64(i32(x))
+    if (x < n) { n = n - 1.0 }
+    return i32(n)
+}
+
+morphism ceil_i32(x:f64):i32 {
+    let n = f64(i32(x))
+    if (x > n) { n = n + 1.0 }
+    return i32(n)
+}
+
+morphism nearest_i32(x:f64):i32 {
+    let n = f64(i32(x))
+    let fraction = x - n
+    if (fraction >= 0.5) { n = n + 1.0 }
+    if (fraction <= -0.5) { n = n - 1.0 }
+    return i32(n)
+}

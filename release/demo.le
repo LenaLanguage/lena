@@ -1,0 +1,18 @@
+import console as *
+import rational as *
+
+bits = mask~17
+
+difference(x:u17):u17 {
+    return (x + 1) * (x - 1) - x * x
+}
+
+main():nil {
+    let a:u17 = 5, b:u17 = 3
+    let x:bits = 5, y:bits = 3
+
+    println(a + b)
+    println(x + y)
+    println(1//2 + 1//3)
+    println(difference(42))
+}

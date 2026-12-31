@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Lena 2 Preview" Manufacturer="LenaLanguage" Language="1049"
+           Version="$(var.Version)" UpgradeCode="F410AFAD-D18F-4F26-B4CD-B74661247222" Codepage="1251">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Languages="1049" SummaryCodepage="1251"/>
+    <MajorUpgrade DowngradeErrorMessage="Уже установлена более новая версия Лены."/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+    <Property Id="ARPCONTACT" Value="LenaLanguage"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/LenaLanguage/lena"/>
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR"/>
+    <Icon Id="Lena.ico" SourceFile="Lena.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Lena.ico"/>
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Открыть Лену после установки"/>
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1"/>
+    <CustomAction Id="LaunchLena" FileKey="LenaStartFile" ExeCommand="" Execute="immediate" Return="asyncNoWait" Impersonate="yes"/>
+    <UIRef Id="WixUI_InstallDir"/>
+    <UI>
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchLena" Order="1">WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed AND NOT ACTION = "ADMIN"</Publish>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="10">NOT Installed</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="10">1</Publish>
+    </UI>
+    <WixVariable Id="WixUIDialogBmp" Value="dialog.bmp"/>
+    <WixVariable Id="WixUIBannerBmp" Value="banner.bmp"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLDIR" Name="Lena 2">
+          <?include payload.wxi?>
+          <Component Id="UserPath" Guid="6AA1564B-CFBE-41B1-B9B5-D40DF3DFBDE2" Win64="yes">
+            <RegistryValue Root="HKCU" Key="Software\LenaLanguage\Lena2" Name="InstallDir" Type="string" Value="[INSTALLDIR]" KeyPath="yes"/>
+            <Environment Id="LenaPath" Name="PATH" Action="set" Part="last" Permanent="no" System="no" Value="[INSTALLDIR]bin"/>
+            <RemoveFolder Id="RemoveRoot" On="uninstall"/>
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="Menu" Name="Lena 2">
+          <Component Id="Shortcuts" Guid="7719C885-BFB8-47CE-8968-7B7B36A6D394" Win64="yes">
+            <Shortcut Id="LenaStart" Name="Lena 2" Target="[#LenaStartFile]" Icon="Lena.ico" IconIndex="0" WorkingDirectory="INSTALLDIR" Description="Запустить демо, открыть примеры и книгу о Лене"/>
+            <Shortcut Id="Book" Name="Книга о Лене" Target="[INSTALLDIR]book\index.html" WorkingDirectory="INSTALLDIR"/>
+            <Shortcut Id="Examples" Name="Примеры на Лене" Target="[INSTALLDIR]examples" WorkingDirectory="INSTALLDIR"/>
+            <RemoveFolder Id="RemoveMenu" On="uninstall"/>
+            <RegistryValue Root="HKCU" Key="Software\LenaLanguage\Lena2" Name="Shortcuts" Type="integer" Value="1" KeyPath="yes"/>
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Lena" Title="Lena 2" Level="1">
+      <ComponentRef Id="UserPath"/>
+      <ComponentRef Id="Shortcuts"/>
+      <ComponentGroupRef Id="Files"/>
+    </Feature>
+  </Product>
+  <Fragment>
+    <ComponentGroup Id="Files">
+      <?include refs.wxi?>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

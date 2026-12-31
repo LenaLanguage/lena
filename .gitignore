@@ -54,3 +54,6 @@ dkms.conf
 
 .cproject
 .project
+/dist/
+/.cache/
+/build/

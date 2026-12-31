@@ -1,0 +1,19 @@
+reference = type @LLVM::int(32) {
+    operator +(a:self,b:self):self { return @LLVM::add(a,b) }
+    operator *(a:self,b:self):self { return @LLVM::mul(a,b) }
+    operator %(a:self,b:self):self { return @LLVM::urem(a,b) }
+}
+
+main():nil {
+    let n:reference = 0
+    let x:u17 = 0
+    let valid:bool = true
+    while (n < 131072) {
+        x = u17(n)
+        if (difference(x) != 131071) { valid = false }
+        if (reference(square(x)) != ((n + 1) * (n + 1)) % 131072) { valid = false }
+        if (reference(factor(x,6,7)) != n * 13 % 131072) { valid = false }
+        n = n + 1
+    }
+    if (valid) { println(n) }
+}

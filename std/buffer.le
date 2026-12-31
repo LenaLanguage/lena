@@ -1,0 +1,25 @@
+# Works on both owned arrays and borrowed spans.
+fill~T(mut a:T[], value:T):nil {
+    let i:usize = 0
+    while (i < a.size()) {
+        a[i] = value
+        i = i + 1
+    }
+}
+
+reverse~T(mut a:T[]):nil {
+    let i:usize = 0
+    let j = a.size()
+    let tmp:T
+    while (i < j) {
+        j = j - 1
+        tmp = a[i]
+        a[i] = a[j]
+        a[j] = tmp
+        i = i + 1
+    }
+}
+
+write(const bytes:u8[]):nil {
+    @Windows::write(bytes, 0)
+}

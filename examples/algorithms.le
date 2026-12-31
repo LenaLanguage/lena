@@ -1,0 +1,120 @@
+import console as *
+
+# Both searches return the first match, or a.size() when absent.
+linear_search(const a:i32[], key:i32):usize {
+    let i:usize = 0
+    while (i < a.size() and a[i] != key) {
+        i = i + 1
+    }
+    return i
+}
+
+# Precondition: a is sorted. Search the half-open interval [lo, hi).
+binary_search(const a:i32[], key:i32):usize {
+    let lo:usize = 0, hi = a.size(), mid:usize
+    while (lo < hi) {
+        mid = lo + (hi - lo) / 2
+        if (a[mid] < key) {
+            lo = mid + 1
+        } else {
+            hi = mid
+        }
+    }
+    if (lo < a.size() and a[lo] != key) { lo = a.size() }
+    return lo
+}
+
+swap(mut a:i32[], i:usize, j:usize):nil {
+    let tmp = a[i]
+    a[i] = a[j]
+    a[j] = tmp
+}
+
+# Three-way partition. Recurse only into the smaller partition.
+quick_range(mut a:i32[], lo:usize, hi:usize):nil {
+    let lt:usize, i:usize, gt:usize, pivot:i32
+    while (hi - lo > 1) {
+        pivot = a[lo + (hi - lo) / 2]
+        lt = lo
+        i = lo
+        gt = hi
+        while (i < gt) {
+            if (a[i] < pivot) {
+                swap(mut a, lt, i)
+                lt = lt + 1
+                i = i + 1
+            } else if (a[i] > pivot) {
+                gt = gt - 1
+                swap(mut a, i, gt)
+            } else {
+                i = i + 1
+            }
+        }
+        if (lt - lo < hi - gt) {
+            quick_range(mut a, lo, lt)
+            lo = gt
+        } else {
+            quick_range(mut a, gt, hi)
+            hi = lt
+        }
+    }
+}
+
+quick_sort(mut a:i32[]):nil {
+    let n = a.size()
+    quick_range(mut a, 0, n)
+}
+
+# On ties take the left element first, preserving the original order.
+merge_range(mut a:i32[], mut work:i32[], lo:usize, hi:usize):nil {
+    let mid = lo + (hi - lo) / 2
+    let i = lo, j = mid, k = lo
+    if (hi - lo > 1) {
+        merge_range(mut a, mut work, lo, mid)
+        merge_range(mut a, mut work, mid, hi)
+        while (k < hi) {
+            if (j == hi or i < mid and a[i] <= a[j]) {
+                work[k] = a[i]
+                i = i + 1
+            } else {
+                work[k] = a[j]
+                j = j + 1
+            }
+            k = k + 1
+        }
+        k = lo
+        while (k < hi) {
+            a[k] = work[k]
+            k = k + 1
+        }
+    }
+}
+
+merge_sort(mut a:i32[]):nil {
+    let n = a.size()
+    let work:i32[*]
+    work.resize(n)
+    merge_range(mut a, mut work, 0, n)
+}
+
+show(const a:i32[]):nil {
+    let i:usize
+    while (i < a.size()) {
+        if (i != 0) { print(" ") }
+        print(a[i])
+        i = i + 1
+    }
+    print("\r\n")
+}
+
+main():nil {
+    let a:i32[*] = {7, 2, -4, 9, 2, 0, 5}
+    let b = a.copy()
+    println(linear_search(a, 2))
+    quick_sort(mut a)
+    merge_sort(mut b)
+    show(a)
+    show(b)
+    println(binary_search(a, 2))
+    println(binary_search(a, 42))
+}

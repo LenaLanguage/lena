@@ -9,7 +9,7 @@
 Команды запуска
 
 ```powershell
-./build/lena.exe examples/demo.le build/demo.o
+./build/lena.exe examples/demo.le build/demo.o --no-prelude
 ld -e lena_start --subsystem console build/demo.o -lkernel32 -o build/demo.exe
 ./build/demo.exe
 ```
@@ -32,7 +32,7 @@ raw = type @LLVM::int(17) {}
 
 ## Два типа в одной программе
 
-В прелюдии уже определены два семейства. Снова передайте `std/core/prelude.le` третьим аргументом.
+В прелюдии уже определены два семейства. Здесь используйте стандартную прелюдию, опустив третий аргумент.
 
 ```lena
 {{#include ../../examples/algebra.le}}

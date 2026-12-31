@@ -1,0 +1,74 @@
+import console as *
+
+# Index zero means empty. Growth moves storage, but preserves node indices.
+node = struct { key:i32, copies:usize, left:usize, right:usize }
+tree = struct { root:usize, used:usize }
+
+insert(mut nodes:node[*], t:tree, key:i32):tree {
+    let parent:usize, current = t.root
+    while (current != 0 and nodes[current].key != key) {
+        parent = current
+        if (key < nodes[current].key) {
+            current = nodes[current].left
+        } else {
+            current = nodes[current].right
+        }
+    }
+    if (current != 0) {
+        nodes[current].copies = nodes[current].copies + 1
+    } else {
+        t.used = t.used + 1
+        if (t.used >= nodes.size()) {
+            nodes.resize(t.used * 2)
+        }
+        nodes[t.used] = {key = key, copies = 1, left = 0, right = 0}
+        if (parent == 0) {
+            t.root = t.used
+        } else if (key < nodes[parent].key) {
+            nodes[parent].left = t.used
+        } else {
+            nodes[parent].right = t.used
+        }
+    }
+    return t
+}
+
+occurrences(const nodes:node[], current:usize, key:i32):usize {
+    let count:usize
+    if (current != 0) {
+        if (key == nodes[current].key) {
+            count = nodes[current].copies
+        } else if (key < nodes[current].key) {
+            count = occurrences(nodes, nodes[current].left, key)
+        } else {
+            count = occurrences(nodes, nodes[current].right, key)
+        }
+    }
+    return count
+}
+
+inorder(const nodes:node[], current:usize):nil {
+    let i:usize
+    if (current != 0) {
+        inorder(nodes, nodes[current].left)
+        while (i < nodes[current].copies) {
+            println(nodes[current].key)
+            i = i + 1
+        }
+        inorder(nodes, nodes[current].right)
+    }
+}
+
+main():nil {
+    let nodes:node[*]
+    let t:tree
+    let values:i32[] = {7, 2, -4, 9, 2, 0, 5}
+    let i:usize
+    while (i < values.size()) {
+        t = insert(mut nodes, t, values[i])
+        i = i + 1
+    }
+    println(occurrences(nodes, t.root, 2))
+    println(occurrences(nodes, t.root, 42))
+    inorder(nodes, t.root)
+}

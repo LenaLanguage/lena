@@ -54,6 +54,7 @@ static void release_view(LLVMValueRef view) {
    rows > 1 is represented by a fixed stride, measured in scalar elements. */
 static LLVMValueRef new_buffer(Type *type, unsigned stride, LLVMValueRef length,
                                LLVMValueRef source) {
+    if (!type->default_ir) fail("dynamic buffer needs DEFAULT");
     uint64_t bytes = LLVMABISizeOfType(LLVMGetModuleDataLayout(module), type->ir);
     guard(LLVMBuildICmp(builder, LLVMIntULE, length,
                         size_value(INT64_MAX / bytes / stride), "size_ok"));
@@ -81,7 +82,7 @@ static LLVMValueRef new_buffer(Type *type, unsigned stride, LLVMValueRef length,
     LLVMBuildStore(builder, LLVMBuildLoad2(builder, type->ir, src_ptr, ""), dest);
     LLVMBuildBr(builder, advance);
     LLVMPositionBuilderAtEnd(builder, fill);
-    LLVMBuildStore(builder, LLVMConstInt(type->ir, type->origin->initial, 0), dest);
+    LLVMBuildStore(builder, type->default_ir, dest);
     LLVMBuildBr(builder, advance);
 
     LLVMPositionBuilderAtEnd(builder, advance);

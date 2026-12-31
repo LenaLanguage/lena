@@ -1,7 +1,7 @@
 /* A binding keeps the ownership state separate from the element type.
    view is a pointer to a descriptor. Fixed arrays additionally have stack storage. */
 static bool array_type_equal(Type *a, Type *b) {
-    return a->origin == b->origin && a->bits == b->bits;
+    return a->real_bits == b->real_bits && a->origin == b->origin && a->bits == b->bits;
 }
 
 static void readable(Local *v, Name at) {
@@ -31,10 +31,6 @@ static LLVMValueRef checked_index(LLVMValueRef length) {
     LLVMValueRef i = size_expr();
     guard(LLVMBuildICmp(builder, LLVMIntULT, i, length, "in_bounds"));
     return i;
-}
-
-static LLVMValueRef index_for(Local *v) {
-    return checked_index(size_value(v->length));
 }
 
 /* For nested arrays, the rightmost [] selects the outer dimension. */
@@ -100,6 +96,8 @@ static void attach_view(Local *v, LLVMValueRef view, Mode mode, bool dynamic) {
     LLVMBuildStore(builder, view, v->view);
 }
 
+#include "slices.inc"
+
 static void move_out(Local *v, Name id) {
     writable(v, id);
     if (depth) fail_at(id, "yield requires unconditional control flow");
@@ -147,6 +145,7 @@ static void add_item(Initializer *init, LLVMValueRef item) {
 static void read_items(Initializer *init, Type *type) {
     bool expand = take(".");
     if (expand || range_ahead()) {
+        if (!type->bits || type->refinement) fail("range needs unrestricted integer elements");
         LLVMValueRef bounds = interval(range_type(type));
         if (LLVMCountStructElementTypes(LLVMTypeOf(bounds)) != 3)
             fail("expected interval with three components");
@@ -168,6 +167,12 @@ static void read_items(Initializer *init, Type *type) {
             for (uint64_t i = 0; i <= last-first; ++i)
                 add_item(init, LLVMConstInt(type->ir, (first+i) ^ sign, 0));
         }
+        return;
+    }
+    if (token.bytes && !strcmp(type->id.text, "u8") && type->bits == 8) {
+        for (unsigned i = 0; i < token.length; i++)
+            add_item(init, LLVMConstInt(type->ir, (unsigned char)token.bytes[i], 0));
+        next();
         return;
     }
     if (token.bytes && !strcmp(type->id.text, "char") && type->bits == 32) {
@@ -223,7 +228,7 @@ static void nested_binding(Name id, Type *t, int inner, int outer) {
             Local *v = local(id, t, (unsigned)(outer * inner));
             v->columns = (unsigned)inner;
             for (int i = 0; i < outer * inner; ++i)
-                LLVMBuildStore(builder, LLVMConstInt(t->ir, t->origin->initial, 0),
+                LLVMBuildStore(builder, t->default_ir,
                                element_at(t->ir, v->addr, size_value(i)));
             attach_view(v, view_of(v->addr, size_value(outer)), FIXED, false);
             return;
@@ -278,10 +283,11 @@ static void nested_binding(Name id, Type *t, int inner, int outer) {
 }
 
 static void array_binding(Name id, Type *t) {
-    if (!t->bits || !t->origin || !t->origin->has_default) fail_at(id, "array needs scalar DEFAULT");
     int n = dimension();
+    if (!t->default_ir && (n < 0 || !is("="))) fail_at(id, "array needs scalar DEFAULT");
     if (take("[")) { nested_binding(id, t, n, dimension()); return; }
     bool initialized = take("=");
+    if (initialized && !n && bind_slice(id,t)) return;
     Initializer init = {0};
     if (initialized && n < 0 && transfer_ahead()) {
         unsigned cols = 0;
@@ -299,7 +305,7 @@ static void array_binding(Name id, Type *t) {
     } else {
         Local *v = local(id, t, (unsigned)n);
         for (int i = 0; i < n; i++) {
-            LLVMValueRef x = initialized ? init.items[i] : LLVMConstInt(t->ir,t->origin->initial,0);
+            LLVMValueRef x = initialized ? init.items[i] : t->default_ir;
             LLVMBuildStore(builder, x, element_at(t->ir, v->addr, size_value(i)));
         }
         attach_view(v, view_of(v->addr, size_value(n)), FIXED, false);
@@ -340,8 +346,9 @@ static void assign_array(Local *v, Name id) {
         resize_slot(v->type, row ? 1 : stride(v), slot, n);
     } else {
         LLVMValueRef dest = item_address(v, view);
+        Type *target = field_target(v->type, &dest);
         expect("=");
-        Value rhs = expression(v->type, 0);
+        Value rhs = expression(target, 0);
         LLVMBuildStore(builder, rhs.ir, dest);
     }
     v->readers--;
@@ -359,6 +366,10 @@ static LLVMValueRef pass_array(Procedure *p, int i, Local **bound) {
     if (!array_type_equal(p->args[i], v->type)) fail_at(id, "array element type mismatch");
     if (p->dynamic[i] && !(row ? v->ragged : v->dynamic)) fail_at(id, "expected dynamic array");
     readable(v, id);
+    size_t marker = slice_marker(src.pos);
+    if (marker && (mode == OWNER || p->dynamic[i])) fail_at(id, "cannot move or resize a slice");
+    if (marker && mode == MUT) writable(v,id);
+    LLVMValueRef slice = marker ? slice_view(v,marker) : NULL;
     if (mode == OWNER) move_out(v, id);
     else {
         if (mode == MUT) {
@@ -369,6 +380,7 @@ static LLVMValueRef pass_array(Procedure *p, int i, Local **bound) {
     }
     LLVMValueRef slot = v->view;
     LLVMValueRef view = load_view(slot);
+    if (slice) return slice;
     if (row) view = row_view(v, view, &slot);
     return mode == MUT && p->dynamic[i] ? slot : view;
 }
@@ -381,7 +393,7 @@ static void bind_parameter(Procedure *p, int i) {
         LLVMBuildStore(builder, arg, v->addr);
         return;
     }
-    if (!type->bits || !type->origin || !type->origin->has_default)
+    if (!type->default_ir && p->dynamic[i])
         fail_at(v->id, "array parameter needs scalar DEFAULT");
     if (p->mode[i] == MUT && p->dynamic[i]) {
         v->view = arg;

@@ -13,19 +13,22 @@ static bool valid_utf8(const unsigned char *p, unsigned length) {
     return true;
 }
 
-static int scan_text(FILE *f, int *col) {
+typedef struct { const unsigned char *p, *end; } Reader;
+static int read_char(Reader *f) { return f->p == f->end ? EOF : *f->p++; }
+
+static int scan_text(Reader *f, int *col) {
     strcpy(token.text, "\"text\"");
     unsigned capacity = 64;
     token.bytes = malloc(capacity);
     if (!token.bytes) fail("out of memory");
     ++*col;
     for (;;) {
-        int c = fgetc(f);
+        int c = read_char(f);
         ++*col;
         if (c == '"') break;
         if (c < 32) fail("unterminated string or unescaped control character");
         if (c == '\\') {
-            c = fgetc(f);
+            c = read_char(f);
             ++*col;
             switch (c) {
             case 'n': c = '\n'; break;
@@ -45,5 +48,5 @@ static int scan_text(FILE *f, int *col) {
     }
     if (!valid_utf8((const unsigned char *)token.bytes, token.length))
         fail("invalid UTF-8 literal");
-    return fgetc(f);
+    return read_char(f);
 }

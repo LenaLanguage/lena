@@ -5,7 +5,7 @@ static int nfamilies;
 
 static Family *family(Name id) {
     for (int i = 0; i < nfamilies; i++)
-        if (!strcmp(families[i].id.text, id.text)) return &families[i];
+        if (visible(families[i].id, id)) return &families[i];
     return NULL;
 }
 
@@ -22,7 +22,7 @@ static void save_record(Name id, Name parameter) {
 }
 
 static Type *record_instance(Family *f, Type *element) {
-    if (!f || !element || !element->bits || !element->origin)
+    if (!f || !element || !element->ir || !element->origin)
         fail("expected scalar record parameter");
     for (int i = 0; i < ntypes; i++)
         if (types[i].family == f && types[i].element == element) return &types[i];
@@ -83,7 +83,7 @@ static uint64_t endpoint(Type *element) {
 
 static LLVMValueRef interval(Type *t) {
     Name at = token;
-    if (!t->element) fail("expected parameterized interval type");
+    if (!t->element || !t->element->bits) fail("expected parameterized interval type");
     uint64_t a = endpoint(t->element);
     struct Record *rule = NULL;
     if (!match_rule(t, at, &rule)) fail("unrecognized interval marker");

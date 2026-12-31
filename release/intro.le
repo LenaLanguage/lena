@@ -1,0 +1,16 @@
+import console as *
+import rational as *
+
+flags = type @LLVM::int(17) {
+    operator +(a:self, b:self):self {
+        return @LLVM::xor(a, b)
+    }
+}
+
+combine~T(a:T, b:T):T { return a + b }
+
+main():nil {
+    println(combine~u17(5, 3))
+    println(combine~flags(5, 3))
+    println(1//2 + 1//3)
+}

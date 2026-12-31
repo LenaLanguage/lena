@@ -1,0 +1,12 @@
+import console as cs
+
+u18 = unsigned~18
+
+plus(a:u18, b:u18):u18 {
+    return a + b
+}
+
+main():nil {
+    let a:u18 = 10, b:u18 = 20
+    cs::println(plus(a, b))
+}

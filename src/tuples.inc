@@ -2,7 +2,7 @@
 struct Tuple { unsigned count; Type *items[MAX_ARGS]; };
 static struct Tuple tuples[LIMIT];
 static Type *type_name(void);
-static Value input_value(Type *expected);
+static Value input_value(Type *expected, Name input);
 
 static Type *tuple_type(Type **items, unsigned count_items) {
     if (count_items < 2) fail("a tuple requires at least two elements");
@@ -50,8 +50,8 @@ static LLVMValueRef default_value(Type *t, Name id) {
             vals[i] = default_value(t->tuple->items[i], id);
         return LLVMConstNamedStruct(t->ir, vals, t->tuple->count);
     }
-    if (!t->origin || !t->origin->has_default) fail_at(id, "missing initializer or DEFAULT");
-    return LLVMConstInt(t->ir, t->origin->initial, 0);
+    if (!t->default_ir) fail_at(id, "missing initializer or DEFAULT");
+    return t->default_ir;
 }
 
 static Value tuple_items(Type *expected) {

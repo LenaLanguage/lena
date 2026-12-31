@@ -1,0 +1,19 @@
+import console as *
+
+difference(x:u17):u17 {
+    return (x + 1) * (x - 1) - x * x
+}
+
+square(x:u17):u17 {
+    return x * x + 2 * x + 1
+}
+
+factor(x:u17, y:u17, z:u17):u17 {
+    return x * y + x * z
+}
+
+main():nil {
+    println("difference = @{difference(5)}")
+    println("square = @{square(5)}")
+    println("factor = @{factor(5, 6, 7)}")
+}

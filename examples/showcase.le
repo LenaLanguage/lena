@@ -1,0 +1,90 @@
+import console as *
+import rational as *
+import range as *
+import buffer as *
+
+# Телеметрия двух станций
+flags = type @LLVM::int(17) {
+    operator +(a:self, b:self):self { 
+        return @LLVM::xor(a, b) 
+    }
+}
+
+percent = { x:f64 | x >= 0.0 and x <= 100.0 }
+
+kilometer = type f64 { 
+    const SCALE:self = 1000.0 
+}
+
+meter = type f64 {}
+
+station = struct { 
+    name:str, 
+    distance:kilometer, 
+    battery:f64?
+}
+
+fault = enum { offline, invalid }
+
+morphism kilometer -> meter(x) {
+    return meter(f64(x) * f64(kilometer::SCALE))
+}
+
+read_charge(x:f64?):percent | fault {
+    if (x == nil) { return fault::offline }
+    else {
+        if (x in percent) { return percent(x) }
+        return fault::invalid
+    }
+}
+
+after_shift(s:station):percent | fault {
+    let charge = read_charge(s.battery)?
+    return charge / 2.0
+}
+
+report(s:station):nil {
+    print("@{s.name} · @{meter(s.distance)} м · ")
+    match (after_shift(s)) {
+        percent(p) => println("@{p}%")
+        fault(e) => {
+            if (e == fault::offline) { println("нет связи") }
+            else { println("ошибка датчика") }
+        }
+    }
+}
+
+combine~T(a:T, b:T):T { return a + b }
+
+identity(x:u17):u17 {
+    return (x + 1) * (x - 1) - x * x
+}
+
+summary(const samples:u17[]):(u17, u17) {
+    let total:u17
+    for (x = samples) { total = total + x }
+    return total, identity(total)
+}
+
+main():nil {
+    let earth:station = {name = "Земля", distance = 1.25, battery = 75.0}
+    let moon:station = {name = "Луна", distance = 384400.0, battery = nil}
+    report(earth)
+    report(moon)
+    moon.battery = 120.0
+    report(moon)
+
+    println("Пакеты: @{combine~u17(5, 3)}")
+    println("Флаги: @{combine~flags(5, 3)}")
+    print("Канал занят на ")
+    println(1//2 + 1//3)
+
+    let data:u17[*] = {5, 3, 0}
+    let samples = yield data
+    reverse~u17(mut samples[0...2])
+    println("Последний пакет: @{samples[0]}")
+    let (total, code) = summary(samples[0...2])
+    if (total on 0..100) {
+        println("Всего: @{total} · Тождество: @{code}")
+    }
+}

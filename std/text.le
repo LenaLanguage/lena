@@ -1,0 +1,29 @@
+import str as *
+
+# Count Unicode scalar values, not grapheme clusters.
+length(s:str):usize {
+    let bytes = s.data()
+    let count:usize = 0
+    for (b = bytes) {
+        if (b < 128 or b >= 192) { count = count + 1 }
+    }
+    return count
+}
+
+contains(s:str, needle:str):bool {
+    let a = s.data()
+    let b = needle.data()
+    let i:usize = 0, j:usize = 0
+    let found:bool = false
+    while (not found and b.size() <= a.size() - i) {
+        j = 0
+        while (j < b.size() and a[i + j] == b[j]) { j = j + 1 }
+        found = j == b.size()
+        i = i + 1
+    }
+    return found
+}
+
+equal(s:str, other:str):bool {
+    return s.bytes() == other.bytes() and contains(s, other)
+}

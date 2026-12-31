@@ -1,3 +1,4 @@
+# ANCHOR: unsigned
 unsigned~N = type @LLVM::int(N) {
     const DEFAULT:self = 0
     operator +(a:self, b:self):self { return @LLVM::add(a, b) }
@@ -5,7 +6,16 @@ unsigned~N = type @LLVM::int(N) {
     operator /(a:self, b:self):self { return @LLVM::udiv(a, b) }
     operator %(a:self, b:self):self { return @LLVM::urem(a, b) }
     operator *(a:self, b:self):self { return @LLVM::mul(a, b) }
+
+    axiom (a:self, b:self, c:self) {
+        (a + b) * (a - b) == a * a - b * b
+        a * b + a * c == a * (b + c)
+        a * a + 2 * a * b + b * b == (a + b) * (a + b)
+        a * a + 2 * a + 1 == (a + 1) * (a + 1)
+        a - a == 0
+    }
 }
+# ANCHOR_END: unsigned
 
 mask~N = type @LLVM::int(N) {
     const DEFAULT:self = 0
@@ -50,3 +60,66 @@ overload println(x:i32):nil {
 bool = type @LLVM::int(1) {
     const DEFAULT:self = 0
 }
+
+# ANCHOR: real
+real~N = type @LLVM::float(N) {
+    const DEFAULT:self = 0.0
+    const INFINITY:self = @LLVM::infinity()
+    const NAN:self = @LLVM::nan()
+    operator +(a:self, b:self):self { return @LLVM::fadd(a, b) }
+    operator -(a:self, b:self):self { return @LLVM::fsub(a, b) }
+    operator *(a:self, b:self):self { return @LLVM::fmul(a, b) }
+    operator /(a:self, b:self):self { return @LLVM::fdiv(a, b) }
+}
+
+f32 = real~32
+f64 = real~64
+# ANCHOR_END: real
+
+# Compact decimal output, with scientific notation at the extremes.
+overload print(x:f64):nil {
+    let n = x
+    let exponent:i32 = 0
+    let scale:u64 = 1000000, digits:u64 = 0
+    if (n != n) {
+        print("nan")
+    } else {
+        if (n < 0.0) {
+            putchar(45)
+            n = 0.0 - n
+        }
+        if (n > 0.0 and n / 2.0 == n) {
+            print("inf")
+        } else {
+            if (n >= 1000000000.0) {
+                while (n >= 10.0) {
+                    n = n / 10.0
+                    exponent = exponent + 1
+                }
+            }
+            if (n > 0.0 and n < 0.0001) {
+                while (n < 1.0) {
+                    n = n * 10.0
+                    exponent = exponent - 1
+                }
+            }
+            digits = u64(n * 1000000.0 + 0.5)
+            print(digits / scale)
+            digits = digits % scale
+            putchar(46)
+            do {
+                scale = scale / 10
+                putchar(digits / scale + 48)
+                digits = digits % scale
+            } while (digits != 0)
+            if (exponent != 0) {
+                putchar(101)
+                print(exponent)
+            }
+        }
+    }
+}
+
+overload print(x:f32):nil { print(f64(x)) }
+overload println(x:f64):nil { print(x) print("\r\n") }
+overload println(x:f32):nil { print(x) print("\r\n") }

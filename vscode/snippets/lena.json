@@ -1,0 +1,71 @@
+{
+  "Lena program": {
+    "prefix": "main",
+    "description": "Программа с консольным выводом",
+    "body": [
+      "import console as *",
+      "",
+      "main():nil {",
+      "\tprintln(\"${1:Привет, Лена!}\")",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Function": {
+    "prefix": "fn",
+    "description": "Функция с возвращаемым значением",
+    "body": [
+      "${1:twice}(${2:x}:${3:i32}):$3 {",
+      "\treturn ${4:$2 + $2}",
+      "}"
+    ]
+  },
+  "For array": {
+    "prefix": "for",
+    "description": "Перебор элементов массива",
+    "body": [
+      "for (${1:x} = ${2:values}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Conditional": {
+    "prefix": "if",
+    "description": "Условие",
+    "body": [
+      "if (${1:x > 0}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Print": {
+    "prefix": "pln",
+    "description": "Вывести значение",
+    "body": [
+      "println($1)$0"
+    ]
+  },
+  "Tuple input": {
+    "prefix": "readpair",
+    "description": "Прочитать два целых числа",
+    "body": [
+      "let (${1:a}:i32, ${2:b}:i32) = input()"
+    ]
+  },
+  "Range": {
+    "prefix": "onrange",
+    "description": "Проверить границы интервала",
+    "body": [
+      "if (${1:x} on ${2:0}..${3:100}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Rational": {
+    "prefix": "frac",
+    "description": "Рациональная дробь",
+    "body": [
+      "${1:1}//${2:2}"
+    ]
+  }
+}

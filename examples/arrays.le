@@ -8,7 +8,7 @@ main():nil {
     rows.resize(3)
     columns[0].resize(5)
 
-    let text:char[*] = "lala"
+    let text:char[*] = "lenochka"
     text.resize(10)
     let n = text.size()
     println("Size: @{n}")

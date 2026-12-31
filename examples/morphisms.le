@@ -1,0 +1,31 @@
+import console as *
+import rounding as *
+
+temperature = type f64 {
+    const DEFAULT:self = 20.0
+}
+
+kilometer = type f64 {
+    const SCALE:self = 1000.0
+}
+meter = type f64 {}
+
+morphism kilometer -> meter(distance) {
+    return meter(f64(distance) * f64(kilometer::SCALE))
+}
+
+main():nil {
+    let room:temperature
+    println(room)
+
+    let route:kilometer = 1.25
+    let extra:meter = 50.0
+    println(meter(route) + extra)
+
+    let count:i32 = 7
+    let x = f64(count) / 2.0
+    println(i32(x))
+    println(nearest_i32(x))
+    println(floor_i32(-3.5))
+    println(ceil_i32(-3.5))
+}

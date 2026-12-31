@@ -9,27 +9,47 @@ static struct Layout layouts[LIMIT];
 static Type raw_types[65]; /* slot 0 is ptr in address space 0 */
 static Definition raw_defs[65];
 
+static bool permits_zero(Type *t) {
+    if (t->sum || t->refinement) return false;
+    if (t->enumeration) {
+        for (int i = 0; i < t->enumeration->count; i++)
+            if (!t->enumeration->codes[i]) return true;
+        return false;
+    }
+    if (t->record)
+        for (int i = 0; i < t->record->nf; i++)
+            if (!permits_zero(t->record->types[i])) return false;
+    return true;
+}
+
 static Type *layout_field(void) {
     if (!is("@")) {
         Name id = name();
         Type *t = lookup_type(id);
         if (!t) fail_at(id, "unknown layout component");
+        if (!permits_zero(t)) fail_at(id,"layout zero would create an invalid enum");
+        return t;
+    }
+    if (ahead(1,"Lena")) {
+        meta_provider();
+        expect("static_bytes");
+        Type *t = &raw_types[0];
+        t->origin = &raw_defs[0];
+        t->ir = LLVMPointerTypeInContext(context, 0);
+        strcpy(t->id.text,"@Lena::static_bytes");
         return t;
     }
     provider();
-    bool ptr = take("ptr");
-    if (!ptr) expect("int");
-    expect("(");
-    unsigned bits = 0;
-    if (ptr) expect("0");
-    else bits = width();
+    if (is("ptr")) fail("pointer types are not supported");
+    expect("int"); expect("(");
+    unsigned bits = width();
     expect(")");
     Type *t = &raw_types[bits];
     if (!t->ir) {
         t->origin = &raw_defs[bits];
         t->bits = bits;
-        t->ir = ptr ? LLVMPointerTypeInContext(context, 0) : LLVMIntTypeInContext(context, bits);
-        snprintf(t->id.text, NAME, "@LLVM::%s(%u)", ptr ? "ptr" : "int", bits);
+        t->ir = LLVMIntTypeInContext(context, bits);
+        snprintf(t->id.text, NAME, "@LLVM::int(%u)", bits);
     }
     return t;
 }
@@ -75,7 +95,7 @@ static TextRegister text_expr(TextRule *r, int depth) {
     expect("("); expect(r->text.text); expect(")"); expect(",");
     unsigned index = component(r->type);
     Type *field = r->type->layout->fields[index];
-    if (pointer && field != &raw_types[0]) fail("constant needs a pointer component");
+    if (pointer && field != &raw_types[0]) fail("constant needs static_bytes");
     if (!pointer && !field->bits) fail("size needs an integer component");
     v.parts[index] = pointer ? DATA_PART : SIZE_PART;
     expect(")");
@@ -136,7 +156,20 @@ static void layout_type(Definition *d) {
 static Type *text_type(Type *expected) {
     if (expected) {
         if (expected->layout && expected->layout->text) return expected;
-        fail("type has no text materializer");
+        char reason[320];
+        bool numeric = expected->bits && expected->origin && token.length && token.length <= 20;
+        uint64_t value = 0;
+        for (unsigned i = 0; numeric && i < token.length; i++) {
+            unsigned digit = (unsigned char)token.bytes[i] - '0';
+            if (digit > 9 || value > (UINT64_MAX-digit)/10) numeric = false;
+            else value = value*10 + digit;
+        }
+        if (numeric && fits(value,expected->bits - expected->origin->is_signed))
+            snprintf(reason,sizeof reason,"expected %s, got a string literal; remove the quotes: %llu",
+                     expected->id.text,(unsigned long long)value);
+        else snprintf(reason,sizeof reason,"expected %s, got a string literal (no text materializer)",
+                      expected->id.text);
+        fail(reason);
     }
     Type *result = NULL;
     for (int i = first_type; i < ntypes; i++) {

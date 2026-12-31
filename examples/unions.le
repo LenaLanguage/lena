@@ -1,0 +1,42 @@
+import console as *
+
+number = i32 | f64
+division_error = enum { division_by_zero }
+input_error = enum { missing }
+problem = division_error | input_error
+
+divide(a:f64, b:f64):f64 | division_error {
+    if (b == 0.0) {
+        return division_error::division_by_zero
+    }
+    return a / b
+}
+
+twice(a:f64?, b:f64):f64 | problem {
+    let value:f64
+    if (a == nil) { return input_error::missing }
+    else { value = a }
+    let quotient = divide(value, b)?
+    return quotient * 2.0
+}
+
+show(result:f64 | problem):nil {
+    match (result) {
+        f64(value) => println(value)
+        division_error => println("division by zero")
+        input_error => println("missing value")
+    }
+}
+
+main():nil {
+    let n:number = 42
+    if (n in i32) { println(n + 1) }
+    n = 3.5
+    match (n) {
+        i32(i) => println(i)
+        f64(f) => println(f)
+    }
+    show(twice(9.0, 3.0))
+    show(twice(9.0, 0.0))
+    show(twice(nil, 1.0))
+}

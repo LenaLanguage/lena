@@ -1,0 +1,17 @@
+import console as *
+
+morphism project(x:u17):u8 { return u8(x) }
+morphism extend(x:u8):u17 { return u17(x) }
+morphism identity(x:f64):f64 { return x }
+morphism square(x:f64):f64 { return x * x }
+
+morphism polynomial(x:f64):f64 { return x * x + x }
+
+main():nil {
+    let a:i32 = 16777216, b:i32 = 16777217
+    if (f32(a) == f32(b)) { println("f32: collision") }
+    if (f64(a) != f64(b)) { println("f64: distinct") }
+    let x:u8 = 255
+    println(extend(x + 1))
+    println(extend(x) + 1)
+}

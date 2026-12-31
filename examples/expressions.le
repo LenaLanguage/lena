@@ -1,0 +1,18 @@
+import console as cs
+
+u18 = unsigned~18
+
+overload cs::println(x:u18):nil {
+    cs::println("u18 = @{u64(x)}")
+}
+
+plus(a:i32, b:i32):i32 { return a + b }
+
+main():nil {
+    let a = 10, b = 20
+    let x:u18 = 30
+    cs::println(x)
+    let values:i32[] = {10, 20}
+    let hit = not (a > b) and (b == 20 or values[99] == 0)
+    if (hit) { cs::println("@{a} + @{b} = @{plus(a, b)}") }
+}

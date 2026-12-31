@@ -49,6 +49,10 @@ void emit_object(char *path) {
     error = NULL;
     if (LLVMTargetMachineEmitToFile(machine, module, path, LLVMObjectFile, &error))
         fatal(error);
+    dispose_backend();
+}
+
+void dispose_backend(void) {
     LLVMDisposeBuilder(builder);
     LLVMDisposeModule(module);
     LLVMContextDispose(context);

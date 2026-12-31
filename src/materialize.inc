@@ -145,22 +145,33 @@ static void record_type(Name id, Name parameter, Type *actual) {
     struct Record *r = t->record = &records[ntypes];
     LLVMTypeRef layout[FIELDS];
     expect("{");
-    while (!take("materialize")) {
+    while (!is("}") && !is("materialize")) {
         if (r->nf == FIELDS) fail("too many fields");
         Name field = name();
         for (int i = 0; i < r->nf; i++)
             if (!strcmp(field.text, r->fields[i].text)) fail_at(field, "duplicate field");
         expect(":");
-        Name field_type = name();
+        Name field_type = qualified_name();
         Type *member = actual && !strcmp(parameter.text, field_type.text) ? actual : lookup_type(field_type);
-        if (!member || !member->bits) fail("field needs a scalar type");
+        SumFamily *sf = sum_family(field_type);
+        if (sf && take("~")) {
+            Name arg = qualified_name();
+            Type *concrete = actual && !strcmp(parameter.text,arg.text) ? actual : simple_type(arg);
+            member = join_types(concrete,sf->alternatives);
+        }
+        if (!member || !member->ir) fail("unknown field type (recursive fields need separate storage)");
+        member = sum_tail(member);
         r->fields[r->nf] = field;
         r->types[r->nf] = member;
         layout[r->nf++] = member->ir;
         take(",");
     }
     if (!r->nf) fail("empty struct");
-    parse_rule(t, r);
+    if (take("materialize")) {
+        for (int i = 0; i < r->nf; i++)
+            if (!r->types[i]->bits || r->types[i]->refinement) fail("materializer needs unrestricted integer fields");
+        parse_rule(t, r);
+    }
     if (take("materialize")) {
         struct Record *alt = r->next = &alternatives[ntypes];
         alt->nf = r->nf;
@@ -170,6 +181,13 @@ static void record_type(Name id, Name parameter, Type *actual) {
     }
     expect("}");
     t->ir = LLVMStructTypeInContext(context, layout, r->nf, 0);
+    LLVMValueRef values[FIELDS];
+    bool complete = !r->marker.text[0];
+    for (int i = 0; i < r->nf; i++) {
+        values[i] = r->types[i]->default_ir;
+        if (!values[i]) complete = false;
+    }
+    if (complete) t->default_ir = LLVMConstNamedStruct(t->ir, values, r->nf);
     ntypes++;
 }
 
@@ -221,7 +239,7 @@ static Type *match_rule(Type *expected, Name at, struct Record **rule) {
     bool ambiguous = false;
     for (int i = first_type; i < ntypes; i++) {
         Type *t = &types[i];
-        if (!t->record || !t->id.text[0] || (expected && expected != t)) continue;
+        if (!t->record || !t->record->marker.text[0] || !t->id.text[0] || (expected && expected != t)) continue;
         for (struct Record *r = t->record; r; r = r->next) {
             const char *m = r->marker.text;
             size_t j = 0;

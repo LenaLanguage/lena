@@ -10,6 +10,23 @@
 
 </div>
 
+**[Лена в одной программе](examples/showcase.le)** · [Разбор примера](book/src/showcase.md)
+
+```powershell
+lena examples/showcase.le telemetry --explain
+.\telemetry.exe
+```
+
+[Объединения, nil и обработка ошибок](book/src/unions.md) · [Числовые ограничения](book/src/refinements.md)
+
+[Лабораторная работа](book/src/labs.md) · [Поиск и сортировки](examples/algorithms.le) · [Дерево](examples/tree.le) · [Свойства морфизмов](book/src/properties.md)
+
+[Наследование чисел и явные морфизмы](book/src/morphisms.md) · [Пример с единицами и округлением](examples/morphisms.le)
+
+[Структуры, f32, f64 и enum](book/src/records.md) · [Пример с частицами](examples/particles.le)
+
+В Лене нет пользовательских указателей. Памятью управляют через [массивы, заимствования и передачу владения](book/src/ownership.md).
+
 ![Lena logo](.github/img/lena-2025-poster.png)
 
 ```typescript
@@ -78,6 +95,32 @@ if (x in .0..100)  { println("Есть в последовательности")
 
 Оператор `on` сравнивает значение с границами, а `in` перебирает элементы. [Оба оператора написаны на Лене](std/range.le).
 
+## Одинаковые 17 бит, разные кольца
+
+```powershell
+./build/lena.exe --inspect u17
+./build/lena.exe examples/algebra.le --inspect bits
+```
+
+Инспектор выводит свойства по реализации операций. Обычное сложение и умножение дают кольцо характеристики 131072. С XOR и AND получается булево кольцо характеристики 2. Подробнее в [главе об аксиомах](book/src/axioms.md).
+
+## Почему ответ всегда 131071?
+
+```typescript
+difference(x:u17):u17 {
+    return (x + 1) * (x - 1) - x * x
+}
+```
+
+Разность квадратов даёт `x*x - 1`. После вычитания `x*x` остаётся −1, то есть 131071 по модулю 2¹⁷. Чтобы увидеть сокращение пяти операций до нуля, запустите после сборки
+
+```powershell
+./build/lena.exe examples/axioms.le build/axioms --explain
+./build/axioms.exe
+```
+
+В [прелюдии](std/core/prelude.le) законы записаны на Лене. Компилятор сравнивает коэффициенты многочленов и ищет более короткое вычисление. [Как устроена проверка](book/src/axioms.md) · [Срезы и строки](book/src/spans.md) · [Перегрузки и интерполяция](examples/expressions.le)
+
 ## Быстрый старт
 
 Проверенная конфигурация — **Windows x64**, PowerShell 7, Clang и LLVM 23.1.8 из MSYS2 MinGW64, CMake 3.20+, Ninja и GNU ld. Добавьте инструменты и каталог с DLL LLVM в `PATH`.
@@ -92,8 +135,7 @@ cmake --build build
 **2. Запустите [пример с дробями](examples/fractions.le)** из начала страницы.
 
 ```powershell
-./build/lena.exe examples/fractions.le build/fractions.o std/core/prelude.le
-ld -e lena_start --subsystem console build/fractions.o -lkernel32 -o build/fractions.exe
+./build/lena.exe examples/fractions.le build/fractions
 ./build/fractions.exe
 ```
 
@@ -101,7 +143,7 @@ ld -e lena_start --subsystem console build/fractions.o -lkernel32 -o build/fract
 5//6
 ```
 
-Третий аргумент подключает [прелюдию](std/core/prelude.le) с базовыми типами. Для `examples/demo.le` опустите его — в этом примере есть собственное определение `unsigned`.
+Компилятор автоматически подключает [прелюдию](std/core/prelude.le) и запускает GNU ld. Для получения объектного файла укажите имя с расширением `.o` или `.obj`. Третьим аргументом можно передать свою прелюдию или отключить стандартную через `--no-prelude`, как в `lena examples/demo.le demo --no-prelude`.
 
 **3. Запустите проверки.** Для них также нужен `llvm-readobj`.
 
@@ -125,9 +167,9 @@ ld -e lena_start --subsystem console build/fractions.o -lkernel32 -o build/fract
 
 Компилятор написан на **C11**. [Фронтенд](src/lena.c) строит граф инструкций через LLVM C API. [Бэкенд](src/backend.c) проверяет модуль и создаёт объектный файл. GNU ld связывает его с `KERNEL32.dll`. Скомпилированные примеры работают без C Runtime.
 
-Проект находится на стадии прототипа. Синтаксис ещё меняется. Сейчас `input()` читает десятичные целые, кортежи содержат от 2 до 16 элементов, а развернуть диапазон можно максимум в 256 элементов. Проверка алгебраических аксиом пока в планах.
+Проект находится на стадии прототипа. Синтаксис ещё меняется. Сейчас `input()` читает десятичные целые, кортежи содержат от 2 до 16 элементов, а развернуть диапазон можно максимум в 256 элементов. Проверка аксиом пока поддерживает многочлены над беззнаковыми целыми с циклическим переполнением.
 
-[Диагностика и ограничения](book/src/errors.md) · [Заметки о проектировании](DESIGN.md)
+[Диагностика и ограничения](book/src/errors.md) · [Lena за пять минут](release/README.md)
 
 ## Книга о Лене
 

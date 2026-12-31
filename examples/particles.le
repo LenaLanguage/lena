@@ -1,0 +1,21 @@
+import console as *
+
+state = enum(u8) { idle, moving = 4, stopped }
+point = struct { x:f32, y:f32 }
+particle = struct { position:point, phase:state }
+
+norm2(p:point):f32 {
+    return p.x * p.x + p.y * p.y
+}
+
+main():nil {
+    let p:particle = {position = {x = 1.5, y = 2.0}, phase = state::moving}
+    let items:particle[*] = {p}
+    items.resize(2)
+    if (items[0].phase == state::moving) {
+        println(norm2(items[0].position))
+        items[0].position.x = 3.0
+        println(norm2(items[0].position))
+    }
+    println(u8(items[1].phase))
+}

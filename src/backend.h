@@ -8,6 +8,7 @@ extern LLVMBuilderRef builder;
 extern LLVMModuleRef module;
 
 void initialize(void);
+void dispose_backend(void);
 LLVMValueRef function(const char *name, LLVMTypeRef signature);
 void write_stdout(LLVMValueRef buffer, LLVMValueRef start, LLVMValueRef length);
 void exit_process(unsigned status);

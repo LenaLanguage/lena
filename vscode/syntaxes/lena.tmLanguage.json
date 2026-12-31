@@ -1,0 +1,172 @@
+{
+  "name": "Lena",
+  "scopeName": "source.lena",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.lena",
+      "match": "#.*$"
+    },
+    {
+      "name": "string.quoted.double.lena",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.lena",
+          "match": "\\\\[nrt0\"\\\\]"
+        },
+        {
+          "match": "(@\\{)(\\w+)(\\})",
+          "captures": {
+            "1": {
+              "name": "punctuation.section.interpolation.begin.lena"
+            },
+            "2": {
+              "name": "variable.other.interpolation.lena"
+            },
+            "3": {
+              "name": "punctuation.section.interpolation.end.lena"
+            }
+          }
+        },
+        {
+          "name": "meta.interpolation.lena",
+          "begin": "@\\{",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.begin.lena"
+            }
+          },
+          "end": "\\}|$",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.end.lena"
+            }
+          },
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "constant.language.boolean.lena",
+      "match": "\\b(?:true|false)\\b"
+    },
+    {
+      "name": "string.quoted.single.lena",
+      "match": "'[^'\\r\\n]*'"
+    },
+    {
+      "match": "\\b(import)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.import.lena"
+        },
+        "2": {
+          "name": "entity.name.namespace.lena"
+        }
+      }
+    },
+    {
+      "match": "\\b(as)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.lena"
+        },
+        "2": {
+          "name": "entity.name.namespace.lena"
+        }
+      }
+    },
+    {
+      "name": "entity.name.namespace.lena",
+      "match": "\\b[A-Za-z_]\\w*(?=::)"
+    },
+    {
+      "name": "support.function.intrinsic.lena",
+      "match": "@(?:LLVM|Windows|Lena)::[a-zA-Z_]\\w*"
+    },
+    {
+      "match": "\\b(operator)\\s+(on\\b|in\\b|[+*/%=-]+)",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.lena"
+        },
+        "2": {
+          "name": "entity.name.function.operator.lena"
+        }
+      }
+    },
+    {
+      "name": "keyword.control.lena",
+      "match": "\\b(?:import|as|if|else|match|do|while|for|by|return)\\b"
+    },
+    {
+      "name": "keyword.operator.word.lena",
+      "match": "\\b(?:and|or|not|in|on)\\b"
+    },
+    {
+      "name": "storage.modifier.lena",
+      "match": "\\b(?:const|mut|yield|overload)\\b"
+    },
+    {
+      "name": "keyword.operator.morphism.lena",
+      "match": "->"
+    },
+    {
+      "name": "storage.type.lena",
+      "match": "\\b(?:let|type|struct|enum|morphism|materialize|operator|axiom)\\b"
+    },
+    {
+      "name": "entity.name.type.lena",
+      "match": "\\b[A-Za-z_]\\w*(?=(?:~\\w+)?\\s*=\\s*(?:type|struct|enum)\\b)"
+    },
+    {
+      "name": "storage.type.primitive.lena",
+      "match": "\\b(?:u[0-9]+|i[0-9]+|f32|f64|usize|bool|char|str|nil|self)\\b"
+    },
+    {
+      "name": "entity.name.function.lena",
+      "match": "\\b[A-Za-z_]\\w*(?=(?:~\\w+)?\\s*\\()"
+    },
+    {
+      "name": "support.type.lena",
+      "match": "(?<=:)[ \\t]*[A-Za-z_]\\w*|\\b(?:range|unsigned|real|mask|rational|T|N)\\b"
+    },
+    {
+      "name": "constant.other.lena",
+      "match": "\\b[A-Z][A-Z_0-9]+\\b"
+    },
+    {
+      "name": "constant.numeric.rational.lena",
+      "match": "\\b[0-9]+//[0-9]+\\b"
+    },
+    {
+      "name": "constant.numeric.float.lena",
+      "match": "(?<![.\\w])(?:[0-9]+\\.[0-9]+(?:[eE][+-]?[0-9]+)?|[0-9]+[eE][+-]?[0-9]+)\\b"
+    },
+    {
+      "name": "constant.numeric.integer.lena",
+      "match": "\\b[0-9]+\\b"
+    },
+    {
+      "name": "keyword.operator.range.lena",
+      "match": "\\.{2,3}|\\.(?=-?\\d+\\.{2})"
+    },
+    {
+      "name": "keyword.operator.lena",
+      "match": "::|=>|==|!=|<=|>=|[-+*/%<>=~?|]"
+    },
+    {
+      "name": "punctuation.separator.lena",
+      "match": "[,:.]"
+    },
+    {
+      "name": "variable.other.lena",
+      "match": "\\b[A-Za-z_]\\w*\\b"
+    }
+  ]
+}

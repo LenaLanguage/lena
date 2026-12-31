@@ -1,0 +1,94 @@
+{
+  "name": "lena-language",
+  "displayName": "Lena 2 — Language & Themes",
+  "description": "Syntax highlighting, snippets and five editor themes for Lena.",
+  "version": "0.3.3",
+  "publisher": "LenaLanguage",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LenaLanguage/lena.git",
+    "directory": "vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Themes",
+    "Snippets"
+  ],
+  "keywords": [
+    "Lena",
+    "Lena 2",
+    "Lena Night",
+    "le"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "lena",
+        "aliases": [
+          "Lena",
+          "lena",
+          "Lena 2"
+        ],
+        "extensions": [
+          ".le"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "lena",
+        "scopeName": "source.lena",
+        "path": "./syntaxes/lena.tmLanguage.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Lena Night",
+        "uiTheme": "vs-dark",
+        "path": "./themes/lena-night.json"
+      },
+      {
+        "label": "Lena Magenta",
+        "uiTheme": "vs-dark",
+        "path": "./themes/lena-magenta.json"
+      },
+      {
+        "label": "Lena Carbon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/lena-carbon.json"
+      },
+      {
+        "label": "Lena Aurora",
+        "uiTheme": "vs-dark",
+        "path": "./themes/lena-aurora.json"
+      },
+      {
+        "label": "Lena Paper",
+        "uiTheme": "vs",
+        "path": "./themes/lena-paper.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "lena",
+        "path": "./snippets/lena.json"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node test/grammar.cjs && node test/themes.cjs",
+    "package": "node test/grammar.cjs && node test/themes.cjs && node -e \"require('node:fs').mkdirSync('../dist',{recursive:true})\" && vsce package --no-dependencies --out ../dist/",
+    "release:marketplace": "node test/grammar.cjs && node test/themes.cjs && vsce publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "vscode-textmate": "9.4.1",
+    "vscode-oniguruma": "2.0.1"
+  }
+}

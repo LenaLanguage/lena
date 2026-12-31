@@ -1,0 +1,17 @@
+import console as *
+
+point = struct {
+    x:u32
+    y:u32
+
+    materialize(a:@Lena::integer "::" b:@Lena::integer):self {
+        return { x = a, y = b }
+    }
+}
+
+main():nil {
+    let p = 3::4
+    let q:point = { x = 6, y = 8 }
+    println(p.x * p.x + p.y * p.y)
+    println(q.x * q.x + q.y * q.y)
+}

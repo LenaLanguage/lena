@@ -1,0 +1,27 @@
+import console as *
+
+positive = { x:i32 | x > 0 }
+percentage = { x:f64 | x >= 0.0 and x <= 100.0 }
+
+as_percentage(x:f64):percentage? {
+    if (x in percentage) {
+        return percentage(x)
+    }
+    return nil
+}
+
+half(x:f64):percentage? {
+    let checked = as_percentage(x)?
+    return checked / 2.0
+}
+
+main():nil {
+    let count:positive = 3
+    println(count)
+    let p = half(75.0)
+    if (p != nil) { println(p) }
+    match (half(120.0)) {
+        percentage(value) => println(value)
+        nil => println("outside [0, 100]")
+    }
+}

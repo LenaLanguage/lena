@@ -1,0 +1,225 @@
+{
+  "name": "Lena Carbon",
+  "type": "dark",
+  "semanticHighlighting": true,
+  "colors": {
+    "editor.background": "#010812",
+    "editor.foreground": "#FDFEFD",
+    "foreground": "#FDFEFD",
+    "focusBorder": "#FF506D",
+    "editorCursor.foreground": "#FF506D",
+    "editor.lineHighlightBackground": "#0E1927",
+    "editor.selectionBackground": "#343F54",
+    "editor.inactiveSelectionBackground": "#202D40",
+    "editorLineNumber.foreground": "#8292A7",
+    "editorLineNumber.activeForeground": "#FDFEFD",
+    "editorIndentGuide.background1": "#202C3C",
+    "editorIndentGuide.activeBackground1": "#52637A",
+    "editorBracketMatch.background": "#FF506D30",
+    "editorBracketMatch.border": "#FF506D",
+    "editorBracketHighlight.foreground1": "#FFA39D",
+    "editorBracketHighlight.foreground2": "#FDFEFD",
+    "editorBracketHighlight.foreground3": "#FF7793",
+    "editor.findMatchBackground": "#713045",
+    "editor.findMatchHighlightBackground": "#9F355450",
+    "editorError.foreground": "#FF526D",
+    "editorWarning.foreground": "#FFA39D",
+    "editorInfo.foreground": "#FDFEFD",
+    "editorGroupHeader.tabsBackground": "#09121D",
+    "tab.activeBackground": "#010812",
+    "tab.activeBorderTop": "#F62A4D",
+    "tab.activeForeground": "#FDFEFD",
+    "tab.inactiveForeground": "#A5B5C9",
+    "tab.inactiveBackground": "#09121D",
+    "tab.border": "#202C3C",
+    "activityBar.background": "#01060C",
+    "activityBar.foreground": "#FDFEFD",
+    "activityBar.activeBorder": "#F62A4D",
+    "activityBarBadge.background": "#FF506D",
+    "activityBarBadge.foreground": "#010812",
+    "sideBar.background": "#09121D",
+    "sideBar.foreground": "#D3DCEB",
+    "sideBarSectionHeader.background": "#101B2A",
+    "sideBarTitle.foreground": "#FDFEFD",
+    "titleBar.activeBackground": "#01060C",
+    "titleBar.activeForeground": "#FDFEFD",
+    "statusBar.background": "#0E1927",
+    "statusBar.foreground": "#FDFEFD",
+    "statusBar.noFolderBackground": "#09121D",
+    "statusBar.debuggingBackground": "#821332",
+    "button.background": "#B41939",
+    "button.hoverBackground": "#C62045",
+    "button.foreground": "#FFFFFF",
+    "badge.background": "#304358",
+    "input.background": "#010812",
+    "input.border": "#202C3C",
+    "list.activeSelectionBackground": "#253349",
+    "list.inactiveSelectionBackground": "#1A2639",
+    "list.hoverBackground": "#121F30",
+    "list.highlightForeground": "#FF506D",
+    "textLink.foreground": "#FF96A6",
+    "editorWidget.background": "#09121D",
+    "editorWidget.border": "#202C3C",
+    "panel.background": "#010812",
+    "panel.border": "#202C3C",
+    "panelTitle.activeBorder": "#F62A4D",
+    "terminal.background": "#010812",
+    "terminal.foreground": "#FDFEFD",
+    "terminal.ansiGreen": "#AAF0D0",
+    "terminal.ansiBlue": "#FDFEFD",
+    "terminal.ansiRed": "#FF506D",
+    "terminal.ansiYellow": "#FFA39D",
+    "editor.selectionHighlightBackground": "#FF506D20",
+    "editor.wordHighlightBackground": "#FF506D21",
+    "editor.wordHighlightStrongBackground": "#FF506D30",
+    "editorSuggestWidget.background": "#09121D",
+    "editorSuggestWidget.selectedBackground": "#253349",
+    "editorSuggestWidget.highlightForeground": "#FF506D",
+    "editorHoverWidget.background": "#09121D",
+    "editorGutter.background": "#010812",
+    "breadcrumb.background": "#010812",
+    "peekViewEditor.background": "#010812",
+    "peekViewResult.background": "#09121D",
+    "editorGroup.border": "#202C3C",
+    "panelTitle.activeForeground": "#FDFEFD",
+    "statusBarItem.remoteBackground": "#B41939",
+    "statusBarItem.remoteForeground": "#FFFFFF",
+    "progressBar.background": "#FF506D",
+    "gitDecoration.modifiedResourceForeground": "#FDFEFD",
+    "gitDecoration.addedResourceForeground": "#AAF0D0",
+    "gitDecoration.deletedResourceForeground": "#FF506D"
+  },
+  "tokenColors": [
+    {
+      "name": "Comments",
+      "scope": [
+        "comment"
+      ],
+      "settings": {
+        "foreground": "#8999AD",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Identifiers",
+      "scope": [
+        "variable"
+      ],
+      "settings": {
+        "foreground": "#FDFEFD"
+      }
+    },
+    {
+      "name": "Control",
+      "scope": [
+        "keyword",
+        "storage"
+      ],
+      "settings": {
+        "foreground": "#FF506D",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Operators",
+      "scope": [
+        "keyword.operator"
+      ],
+      "settings": {
+        "foreground": "#C6D0DF"
+      }
+    },
+    {
+      "name": "Intervals",
+      "scope": [
+        "keyword.operator.range.lena",
+        "keyword.operator.word.lena"
+      ],
+      "settings": {
+        "foreground": "#FF506D",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Types",
+      "scope": [
+        "entity.name.type",
+        "support.type",
+        "storage.type.primitive",
+        "entity.name.namespace"
+      ],
+      "settings": {
+        "foreground": "#9EC5F0"
+      }
+    },
+    {
+      "name": "Calls",
+      "scope": [
+        "entity.name.function",
+        "support.function"
+      ],
+      "settings": {
+        "foreground": "#FDFEFD",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Intrinsics",
+      "scope": [
+        "support.function.intrinsic.lena"
+      ],
+      "settings": {
+        "foreground": "#FF7793"
+      }
+    },
+    {
+      "name": "Values",
+      "scope": [
+        "constant",
+        "constant.numeric"
+      ],
+      "settings": {
+        "foreground": "#FFA39D"
+      }
+    },
+    {
+      "name": "Fractions",
+      "scope": [
+        "constant.numeric.rational.lena"
+      ],
+      "settings": {
+        "foreground": "#FFA39D",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Text",
+      "scope": [
+        "string"
+      ],
+      "settings": {
+        "foreground": "#E9CBBA"
+      }
+    },
+    {
+      "name": "Interpolation",
+      "scope": [
+        "constant.character.escape",
+        "variable.other.interpolation.lena",
+        "punctuation.section.interpolation"
+      ],
+      "settings": {
+        "foreground": "#FFA39D"
+      }
+    },
+    {
+      "name": "Separators",
+      "scope": [
+        "punctuation.separator"
+      ],
+      "settings": {
+        "foreground": "#A5B5C9"
+      }
+    }
+  ]
+}
