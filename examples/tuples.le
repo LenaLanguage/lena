@@ -1,0 +1,16 @@
+import console as *
+
+both(a:i32, b:i32):(i32, i32) {
+    return a + b, a * b
+}
+
+main():nil {
+    let pair:(i32, i32) = (6, 7)
+    let (sum, product) = both(pair.0, pair.1)
+    println("sum = @{sum}, product = @{product}")
+    sum, product = product, sum
+    println(sum)
+    let item = ("Лена", (pair, 5))
+    println(item.0)
+    println(item.1.0.1)
+}

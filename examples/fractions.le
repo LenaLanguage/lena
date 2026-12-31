@@ -1,0 +1,7 @@
+import console as *
+import rational as *
+
+main():nil {
+    let a = 1//2 + 1//3
+    println(a)
+}

@@ -1,0 +1,8 @@
+# Immutable UTF-8 literal view. Length is in bytes.
+str = type @LLVM::struct(@LLVM::ptr(0), @LLVM::int(64)) {
+    materialize(s:@Lena::text):self {
+        let v = @LLVM::zero(self)
+        v = @LLVM::insert(v, @LLVM::constant(s), 0)
+        return @LLVM::insert(v, @Lena::size(s), 1)
+    }
+}

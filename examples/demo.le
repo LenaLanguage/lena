@@ -1,0 +1,21 @@
+import console as *
+
+unsigned~N = type @LLVM::int(N) {
+    const DEFAULT:self = 0
+
+    operator +(a:self, b:self):self {
+        return @LLVM::add(a, b)
+    }
+
+    operator *(a:self, b:self):self {
+        return @LLVM::mul(a, b)
+    }
+}
+
+u17 = unsigned~17
+
+main():nil {
+    let a:u17 = 131071
+    let b:u17 = 1
+    println(a + b)
+}

@@ -1,0 +1,13 @@
+[book]
+title = "Язык программирования Lena 2"
+language = "ru"
+src = "src"
+
+[build]
+build-dir = "../build/book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+smart-punctuation = false

@@ -1,0 +1,17 @@
+import console as *
+import range as *
+
+main():nil {
+    let x:i32 = 50
+    let limits:i32[] = 0..100
+    let values:i32[] = .0...100
+    let window:range~i32 = 0..100
+    let inside:bool = x on window
+
+    if (inside) { println("inside") }
+    if (x in limits) { println("endpoint") }
+    if (x in values) { println("present") }
+    if (x in .0..100) { println("expanded") }
+    println(100 on 0...100)
+    println(100 on 0..100)
+}

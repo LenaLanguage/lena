@@ -1,0 +1,52 @@
+unsigned~N = type @LLVM::int(N) {
+    const DEFAULT:self = 0
+    operator +(a:self, b:self):self { return @LLVM::add(a, b) }
+    operator -(a:self, b:self):self { return @LLVM::sub(a, b) }
+    operator /(a:self, b:self):self { return @LLVM::udiv(a, b) }
+    operator %(a:self, b:self):self { return @LLVM::urem(a, b) }
+    operator *(a:self, b:self):self { return @LLVM::mul(a, b) }
+}
+
+mask~N = type @LLVM::int(N) {
+    const DEFAULT:self = 0
+    operator +(a:self, b:self):self { return @LLVM::xor(a, b) }
+    operator -(a:self, b:self):self { return @LLVM::xor(a, b) }
+    operator *(a:self, b:self):self { return @LLVM::and(a, b) }
+}
+
+u8 = unsigned~8
+u16 = unsigned~16
+u17 = unsigned~17
+u32 = unsigned~32
+u64 = unsigned~64
+usize = unsigned~64
+
+char = type @LLVM::int(32) {
+    const DEFAULT:self = 0
+}
+
+i32 = type @LLVM::int(32, signed) {
+    const DEFAULT:self = 0
+    operator +(a:self, b:self):self { return @LLVM::add(a, b) }
+    operator -(a:self, b:self):self { return @LLVM::sub(a, b) }
+    operator *(a:self, b:self):self { return @LLVM::mul(a, b) }
+}
+
+overload print(x:i32):nil {
+    let magnitude = u32(x)
+    if (magnitude > 2147483647) {
+        putchar(45)
+        magnitude = 0 - magnitude
+    }
+    print(magnitude)
+}
+
+overload println(x:i32):nil {
+    print(x)
+    let newline:str = "\r\n"
+    print(newline)
+}
+
+bool = type @LLVM::int(1) {
+    const DEFAULT:self = 0
+}

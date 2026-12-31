@@ -1,77 +1,138 @@
-# Lena programming language
+<div align="center">
 
-![Lena logo](.github/img/lena-logo.jpeg)
+# Lena 2
 
-## Basic information
+**От одного бита до собственной арифметики**
 
-### Main
+Экспериментальный компилируемый язык программирования
 
-* Compiled
-* Executes on SHE (Software-Cloneable Hypervisor Executor)
-* Syntax obtained from languages: Julia, Rust, assembly languages, C/C++
-* Inspired by: Julia, Rust, Java
+[Книга на русском](book/src/SUMMARY.md) · [Примеры](examples/) · [Стандартная библиотека](std/) · [Компилятор](src/)
 
-### File formats *.e.le.na*
+</div>
 
-* Bytecode executable file format `.e`
-* Source code file format: `.le`
-* Decrypted bytecode format (not abstract) `.na`
+![Lena logo](.github/img/lena-2025-poster.png)
 
-## Explanation of the Lena language and the SHE executor
+```typescript
+import console as *
+import rational as *
 
-SHE is a set of programs for running an application in an environment isolated from the operating system.
-
-Lena language algorithm:
-
-1. Open the executable file *.exe* or *.e* which is compiled into `lena`.
-
-Example of compiling *.e* and *.exe* files
-
-```shell
-lena app.le -o app.e --non-abstract
+main():nil {
+    let a = 1//2 + 1//3
+    println(a)
+}
 ```
 
-```shell
-lena app.le -o app.exe --non-abstract
+Программа печатает **`5//6`**. А что произойдёт, если написать `1//0`?
+
+Ответ можно найти прямо в [`std/rational.le`](std/rational.le). Там на самой Лене описано, как распознать дробь, проверить знаменатель, сократить результат и вывести его на экран. Для `1//0` компилятор остановится с сообщением `denominator cannot be zero`. Текст ошибки тоже задаёт автор типа.
+
+## Как это устроено
+
+В Лене автор типа выбирает, **как значение хранится, как оно записывается в коде и какие операции с ним допустимы**. Эти решения можно проследить от привычного знака `+` до конкретной инструкции LLVM.
+
+### Представление · 17 бит вполне достаточно
+
+```typescript
+unsigned~N = type @LLVM::int(N) {
+    const DEFAULT:self = 0
+
+    operator +(a:self, b:self):self {
+        return @LLVM::add(a, b)
+    }
+}
+
+u17 = unsigned~17
 ```
 
-* *in UNIX-like systems, the .exe format does not need to be specified*
+У `u17` ровно 17 бит. Прибавим единицу к максимальному значению `131071` и получим `0`. В [полном примере](examples/demo.le) попробуйте заменить `@LLVM::add` на `@LLVM::xor`. Та же запись `a + b` теперь даст `131070`.
 
-2. *.exe* file, after launch, loads its bytecode into RAM. If the file is in *.e* format, then it is launched with the command:
+### Материализация · от записи к значению
 
-```shell
-she app.e
+Вот начало правила из библиотеки рациональных чисел.
+
+```typescript
+materialize(n:@Lena::integer "//" d:@Lena::integer):self {
+    if (d == 0) {
+        @Lena::error("denominator cannot be zero")
+    }
+    # Дальше вычисляется НОД и строится сокращённая дробь.
+}
 ```
 
-3. The hypervisor executor is able to create local, isolated clones for the execution of each application running in the SHE environment. This is done because, unlike typical VMs, SHE exists in the form of a **driver** or **OS kernel module**. In other words, it is an isolated "OS" within the underlying system.
+При встрече с `120//160` компилятор передаёт правилу два целых числа. Ещё во время компиляции алгоритм Евклида находит их общий делитель, и программа получает дробь `3//4`.
 
-4. Bytecode is read directly from RAM, often using direct access to physical memory thanks to the rights of the **driver** or **OS kernel module**.
+[Как работает материализация](book/src/literals.md) · [Арифметика дробей](book/src/fractions.md)
 
-5. The SHE clone removes itself from memory and frees up computer resources after the program exits.
+### Диапазоны · лежит внутри или есть среди элементов?
 
-6. The program closes for the user.
+```typescript
+let x:i32 = 50
+let limits:i32[] = 0..100
 
-## Areas of application
-
-* System Programming
-
-* Game development
-
-* Data manipulation and calculations
-
-## Hello World
-
-```rust
-out("Hello world!")
+if (x on 0..100)   { println("Внутри интервала") }
+if (x in limits)   { println("Совпадает с границей") }
+if (x in .0..100)  { println("Есть в последовательности") }
 ```
 
-## Arrays and macros
+Сработают первая и третья проверки. В массиве `limits` всего два числа, `0` и `100`. Точка перед диапазоном разворачивает его в последовательность из 101 числа.
 
-```rust
+Оператор `on` сравнивает значение с границами, а `in` перебирает элементы. [Оба оператора написаны на Лене](std/range.le).
 
-array = (5 times 2000)
+## Быстрый старт
 
-; or
+Проверенная конфигурация — **Windows x64**, PowerShell 7, Clang и LLVM 23.1.8 из MSYS2 MinGW64, CMake 3.20+, Ninja и GNU ld. Добавьте инструменты и каталог с DLL LLVM в `PATH`.
 
-array2 = {5, 5, 5, 5, 5} ; ...2000 times
+**1. Соберите компилятор** из корня репозитория.
+
+```powershell
+cmake -S . -B build -G Ninja -DCMAKE_C_COMPILER=clang
+cmake --build build
+```
+
+**2. Запустите [пример с дробями](examples/fractions.le)** из начала страницы.
+
+```powershell
+./build/lena.exe examples/fractions.le build/fractions.o std/core/prelude.le
+ld -e lena_start --subsystem console build/fractions.o -lkernel32 -o build/fractions.exe
+./build/fractions.exe
+```
+
+```text
+5//6
+```
+
+Третий аргумент подключает [прелюдию](std/core/prelude.le) с базовыми типами. Для `examples/demo.le` опустите его — в этом примере есть собственное определение `unsigned`.
+
+**3. Запустите проверки.** Для них также нужен `llvm-readobj`.
+
+```powershell
+./tests/check.ps1
+```
+
+## Что попробовать дальше
+
+| Пример | Что в нём посмотреть |
+| --- | --- |
+| [Привет, Лена!](examples/hello.le) | Строки UTF-8 и вывод через [`println`](std/console.le) |
+| [Кортежи](examples/tuples.le) | Несколько результатов функции, вложенность и обмен значений |
+| [Консольный ввод](examples/console.le) | Как `a, b = input()` получает типы из левой части |
+| [Диапазоны](examples/ranges.le) | Включённая и исключённая правая граница |
+| [Массивы](examples/arrays.le) | Чем `i32[][*]` отличается от `i32[*][]` |
+| [Владение](examples/ownership.le) | Передача массивов в функции |
+| [Преобразования](examples/conversions.le) | Явные переходы между типами |
+
+## Под капотом
+
+Компилятор написан на **C11**. [Фронтенд](src/lena.c) строит граф инструкций через LLVM C API. [Бэкенд](src/backend.c) проверяет модуль и создаёт объектный файл. GNU ld связывает его с `KERNEL32.dll`. Скомпилированные примеры работают без C Runtime.
+
+Проект находится на стадии прототипа. Синтаксис ещё меняется. Сейчас `input()` читает десятичные целые, кортежи содержат от 2 до 16 элементов, а развернуть диапазон можно максимум в 256 элементов. Проверка алгебраических аксиом пока в планах.
+
+[Диагностика и ограничения](book/src/errors.md) · [Заметки о проектировании](DESIGN.md)
+
+## Книга о Лене
+
+[Оглавление](book/src/SUMMARY.md) можно открыть прямо в репозитории. Чтобы читать книгу с навигацией, поиском и примерами из исходных файлов, запустите [mdBook](https://rust-lang.github.io/mdBook/).
+
+```powershell
+mdbook serve book --open
 ```

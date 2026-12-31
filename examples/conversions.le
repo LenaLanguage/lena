@@ -1,0 +1,15 @@
+import console as *
+
+main():nil {
+    let a:u8 = 255
+    let b:u8 = 1
+
+    println(u17(a + b))
+    println(u17(a) + u17(b))
+
+    let x:u17 = 255
+    let y:u17 = 1
+
+    println(u8(x + y))
+    println(u8(x) + u8(y))
+}

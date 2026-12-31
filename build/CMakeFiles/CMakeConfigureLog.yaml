@@ -1,0 +1,267 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:205 (message)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      The system is: Windows - 10.0.19045 - AMD64
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Utils/msys64/usr/bin/clang.exe 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.exe"
+      
+      The C compiler identification is Clang, found in:
+        C:/lena_new/lena/build/CMakeFiles/3.31.5/CompilerIdC/a.exe
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "C:/lena_new/lena/build/CMakeFiles/CMakeScratch/TryCompile-kc07bb"
+      binary: "C:/lena_new/lena/build/CMakeFiles/CMakeScratch/TryCompile-kc07bb"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/lena_new/lena/build/CMakeFiles/CMakeScratch/TryCompile-kc07bb'
+        
+        Run Build Command(s): C:/Utils/bin/ninja.exe -v cmTC_358a8
+        [1/2] C:\\Utils\\msys64\\usr\\bin\\clang.exe   -v -MD -MT CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj -MF CMakeFiles\\cmTC_358a8.dir\\CMakeCCompilerABI.c.obj.d -o CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj -c C:/Utils/share/cmake-3.31/Modules/CMakeCCompilerABI.c
+        clang version 23.1.8 (https://github.com/msys2/MSYS2-packages c6022e37f578051c16c884312c3e66cc1753a54e)
+        Target: x86_64-pc-windows-cygnus
+        Thread model: posix
+        InstalledDir: /usr/bin
+        Found candidate GCC installation: /usr/bin/../lib/gcc/x86_64-pc-cygwin/16.2.0
+        Selected GCC installation: /usr/bin/../lib/gcc/x86_64-pc-cygwin/16.2.0
+        Candidate multilib: .;@m64
+        Selected multilib: .;@m64
+         (in-process)
+         "/usr/bin/clang" -cc1 -triple x86_64-pc-windows-cygnus -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -mframe-pointer=none -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/c/lena_new/lena/build/CMakeFiles/CMakeScratch/TryCompile-kc07bb -v -fcoverage-compilation-dir=/c/lena_new/lena/build/CMakeFiles/CMakeScratch/TryCompile-kc07bb -resource-dir /usr/lib/clang/23 -dependency-file "CMakeFiles\\\\cmTC_358a8.dir\\\\CMakeCCompilerABI.c.obj.d" -MT CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj -sys-header-deps -internal-isystem /usr/local/include -internal-isystem /usr/lib/clang/23/include -internal-isystem /usr/bin/../lib/gcc/x86_64-pc-cygwin/16.2.0/../../../../x86_64-pc-cygwin/include -internal-externc-isystem /include -internal-externc-isystem /usr/include -internal-externc-isystem /usr/include/w32api -ferror-limit 19 -femulated-tls -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -exception-model=seh -faddrsig -o CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj -x c C:/Utils/share/cmake-3.31/Modules/CMakeCCompilerABI.c
+        clang -cc1 version 23.1.8 based upon LLVM 23.1.8 default target x86_64-pc-windows-cygnus
+        ignoring nonexistent directory "/usr/local/include"
+        ignoring nonexistent directory "/usr/bin/../lib/gcc/x86_64-pc-cygwin/16.2.0/../../../../x86_64-pc-cygwin/include"
+        ignoring nonexistent directory "/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /usr/lib/clang/23/include
+         /usr/include
+         /usr/include/w32api
+        End of search list.
+        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && C:\\Utils\\msys64\\usr\\bin\\clang.exe  -v -Wl,-v CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj -o cmTC_358a8.exe -Wl,--out-implib,libcmTC_358a8.dll.a -Wl,--major-image-version,0,--minor-image-version,0   && cd ."
+        clang version 23.1.8 (https://github.com/msys2/MSYS2-packages c6022e37f578051c16c884312c3e66cc1753a54e)
+        Target: x86_64-pc-windows-cygnus
+        Thread model: posix
+        InstalledDir: /usr/bin
+        Found candidate GCC installation: /usr/bin/../lib/gcc/x86_64-pc-cygwin/16.2.0
+        Selected GCC installation: /usr/bin/../lib/gcc/x86_64-pc-cygwin/16.2.0
+        Candidate multilib: .;@m64
+        Selected multilib: .;@m64
+         "/usr/bin/gcc" -m64 -o cmTC_358a8.exe -Wl,-v CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj -Wl,--out-implib,libcmTC_358a8.dll.a -Wl,--major-image-version,0,--minor-image-version,0
+        collect2 version 16.2.0
+        /usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../../x86_64-pc-cygwin/bin/ld -plugin /usr/lib/gcc/x86_64-pc-cygwin/16.2.0/msys-lto_plugin.dll -plugin-opt=/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=/c/Users/robot/AppData/Local/Temp/cceRKQC4.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmsys-2.0 -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id -m i386pep --wrap _Znwm --wrap _Znam --wrap _ZdlPv --wrap _ZdaPv --wrap _ZnwmRKSt9nothrow_t --wrap _ZnamRKSt9nothrow_t --wrap _ZdlPvRKSt9nothrow_t --wrap _ZdaPvRKSt9nothrow_t -Bdynamic --dll-search-prefix=msys- --tsaware -o cmTC_358a8.exe /usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../crt0.o /usr/lib/gcc/x86_64-pc-cygwin/16.2.0/crtbegin.o -L/usr/lib/gcc/x86_64-pc-cygwin/16.2.0 -L/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../../x86_64-pc-cygwin/lib -L/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../.. -L/usr/lib -v CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_358a8.dll.a --major-image-version 0 --minor-image-version 0 -lgcc_s -lgcc -lmsys-2.0 -ladvapi32 -lshell32 -luser32 -lkernel32 -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../default-manifest.o /usr/lib/gcc/x86_64-pc-cygwin/16.2.0/crtend.o
+        GNU ld (GNU Binutils) 2.47.20260726
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:182 (message)"
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/usr/lib/clang/23/include]
+          add: [/usr/include]
+          add: [/usr/include/w32api]
+        end of search list found
+        collapse include dir [/usr/lib/clang/23/include] ==> [/usr/lib/clang/23/include]
+        collapse include dir [/usr/include] ==> [/usr/include]
+        collapse include dir [/usr/include/w32api] ==> [/usr/include/w32api]
+        implicit include dirs: [/usr/lib/clang/23/include;/usr/include;/usr/include/w32api]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:218 (message)"
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
+        ignore line: [Change Dir: 'C:/lena_new/lena/build/CMakeFiles/CMakeScratch/TryCompile-kc07bb']
+        ignore line: []
+        ignore line: [Run Build Command(s): C:/Utils/bin/ninja.exe -v cmTC_358a8]
+        ignore line: [[1/2] C:\\Utils\\msys64\\usr\\bin\\clang.exe   -v -MD -MT CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj -MF CMakeFiles\\cmTC_358a8.dir\\CMakeCCompilerABI.c.obj.d -o CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj -c C:/Utils/share/cmake-3.31/Modules/CMakeCCompilerABI.c]
+        ignore line: [clang version 23.1.8 (https://github.com/msys2/MSYS2-packages c6022e37f578051c16c884312c3e66cc1753a54e)]
+        ignore line: [Target: x86_64-pc-windows-cygnus]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /usr/bin]
+        ignore line: [Found candidate GCC installation: /usr/bin/../lib/gcc/x86_64-pc-cygwin/16.2.0]
+        ignore line: [Selected GCC installation: /usr/bin/../lib/gcc/x86_64-pc-cygwin/16.2.0]
+        ignore line: [Candidate multilib: .]
+        ignore line: [@m64]
+        ignore line: [Selected multilib: .]
+        ignore line: [@m64]
+        ignore line: [ (in-process)]
+        ignore line: [ "/usr/bin/clang" -cc1 -triple x86_64-pc-windows-cygnus -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -mframe-pointer=none -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/c/lena_new/lena/build/CMakeFiles/CMakeScratch/TryCompile-kc07bb -v -fcoverage-compilation-dir=/c/lena_new/lena/build/CMakeFiles/CMakeScratch/TryCompile-kc07bb -resource-dir /usr/lib/clang/23 -dependency-file "CMakeFiles\\\\cmTC_358a8.dir\\\\CMakeCCompilerABI.c.obj.d" -MT CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj -sys-header-deps -internal-isystem /usr/local/include -internal-isystem /usr/lib/clang/23/include -internal-isystem /usr/bin/../lib/gcc/x86_64-pc-cygwin/16.2.0/../../../../x86_64-pc-cygwin/include -internal-externc-isystem /include -internal-externc-isystem /usr/include -internal-externc-isystem /usr/include/w32api -ferror-limit 19 -femulated-tls -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -exception-model=seh -faddrsig -o CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj -x c C:/Utils/share/cmake-3.31/Modules/CMakeCCompilerABI.c]
+        ignore line: [clang -cc1 version 23.1.8 based upon LLVM 23.1.8 default target x86_64-pc-windows-cygnus]
+        ignore line: [ignoring nonexistent directory "/usr/local/include"]
+        ignore line: [ignoring nonexistent directory "/usr/bin/../lib/gcc/x86_64-pc-cygwin/16.2.0/../../../../x86_64-pc-cygwin/include"]
+        ignore line: [ignoring nonexistent directory "/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /usr/lib/clang/23/include]
+        ignore line: [ /usr/include]
+        ignore line: [ /usr/include/w32api]
+        ignore line: [End of search list.]
+        ignore line: [[2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && C:\\Utils\\msys64\\usr\\bin\\clang.exe  -v -Wl -v CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj -o cmTC_358a8.exe -Wl --out-implib libcmTC_358a8.dll.a -Wl --major-image-version 0 --minor-image-version 0   && cd ."]
+        ignore line: [clang version 23.1.8 (https://github.com/msys2/MSYS2-packages c6022e37f578051c16c884312c3e66cc1753a54e)]
+        ignore line: [Target: x86_64-pc-windows-cygnus]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /usr/bin]
+        ignore line: [Found candidate GCC installation: /usr/bin/../lib/gcc/x86_64-pc-cygwin/16.2.0]
+        ignore line: [Selected GCC installation: /usr/bin/../lib/gcc/x86_64-pc-cygwin/16.2.0]
+        ignore line: [Candidate multilib: .]
+        ignore line: [@m64]
+        ignore line: [Selected multilib: .]
+        ignore line: [@m64]
+        ignore line: [ "/usr/bin/gcc" -m64 -o cmTC_358a8.exe -Wl -v CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj -Wl --out-implib libcmTC_358a8.dll.a -Wl --major-image-version 0 --minor-image-version 0]
+        ignore line: [collect2 version 16.2.0]
+        link line: [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../../x86_64-pc-cygwin/bin/ld -plugin /usr/lib/gcc/x86_64-pc-cygwin/16.2.0/msys-lto_plugin.dll -plugin-opt=/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=/c/Users/robot/AppData/Local/Temp/cceRKQC4.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmsys-2.0 -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id -m i386pep --wrap _Znwm --wrap _Znam --wrap _ZdlPv --wrap _ZdaPv --wrap _ZnwmRKSt9nothrow_t --wrap _ZnamRKSt9nothrow_t --wrap _ZdlPvRKSt9nothrow_t --wrap _ZdaPvRKSt9nothrow_t -Bdynamic --dll-search-prefix=msys- --tsaware -o cmTC_358a8.exe /usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../crt0.o /usr/lib/gcc/x86_64-pc-cygwin/16.2.0/crtbegin.o -L/usr/lib/gcc/x86_64-pc-cygwin/16.2.0 -L/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../../x86_64-pc-cygwin/lib -L/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../.. -L/usr/lib -v CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_358a8.dll.a --major-image-version 0 --minor-image-version 0 -lgcc_s -lgcc -lmsys-2.0 -ladvapi32 -lshell32 -luser32 -lkernel32 -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../default-manifest.o /usr/lib/gcc/x86_64-pc-cygwin/16.2.0/crtend.o]
+          arg [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../../x86_64-pc-cygwin/bin/ld] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/msys-lto_plugin.dll] ==> ignore
+          arg [-plugin-opt=/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/lto-wrapper.exe] ==> ignore
+          arg [-plugin-opt=-fresolution=/c/Users/robot/AppData/Local/Temp/cceRKQC4.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lmsys-2.0] ==> ignore
+          arg [-plugin-opt=-pass-through=-ladvapi32] ==> ignore
+          arg [-plugin-opt=-pass-through=-lshell32] ==> ignore
+          arg [-plugin-opt=-pass-through=-luser32] ==> ignore
+          arg [-plugin-opt=-pass-through=-lkernel32] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [--build-id] ==> ignore
+          arg [-m] ==> ignore
+          arg [i386pep] ==> ignore
+          arg [--wrap] ==> ignore
+          arg [_Znwm] ==> ignore
+          arg [--wrap] ==> ignore
+          arg [_Znam] ==> ignore
+          arg [--wrap] ==> ignore
+          arg [_ZdlPv] ==> ignore
+          arg [--wrap] ==> ignore
+          arg [_ZdaPv] ==> ignore
+          arg [--wrap] ==> ignore
+          arg [_ZnwmRKSt9nothrow_t] ==> ignore
+          arg [--wrap] ==> ignore
+          arg [_ZnamRKSt9nothrow_t] ==> ignore
+          arg [--wrap] ==> ignore
+          arg [_ZdlPvRKSt9nothrow_t] ==> ignore
+          arg [--wrap] ==> ignore
+          arg [_ZdaPvRKSt9nothrow_t] ==> ignore
+          arg [-Bdynamic] ==> search dynamic
+          arg [--dll-search-prefix=msys-] ==> ignore
+          arg [--tsaware] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_358a8.exe] ==> ignore
+          arg [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../crt0.o] ==> obj [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../crt0.o]
+          arg [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/crtbegin.o] ==> obj [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/crtbegin.o]
+          arg [-L/usr/lib/gcc/x86_64-pc-cygwin/16.2.0] ==> dir [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0]
+          arg [-L/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../../x86_64-pc-cygwin/lib] ==> dir [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../../x86_64-pc-cygwin/lib]
+          arg [-L/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../..] ==> dir [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../..]
+          arg [-L/usr/lib] ==> dir [/usr/lib]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_358a8.dir/CMakeCCompilerABI.c.obj] ==> ignore
+          arg [--out-implib] ==> ignore
+          arg [libcmTC_358a8.dll.a] ==> ignore
+          arg [--major-image-version] ==> ignore
+          arg [0] ==> ignore
+          arg [--minor-image-version] ==> ignore
+          arg [0] ==> ignore
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lmsys-2.0] ==> lib [msys-2.0]
+          arg [-ladvapi32] ==> lib [advapi32]
+          arg [-lshell32] ==> lib [shell32]
+          arg [-luser32] ==> lib [user32]
+          arg [-lkernel32] ==> lib [kernel32]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../default-manifest.o] ==> obj [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../default-manifest.o]
+          arg [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/crtend.o] ==> obj [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/crtend.o]
+        linker tool for 'C': /usr/x86_64-pc-cygwin/bin/ld
+        collapse obj [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../crt0.o] ==> [/usr/lib/crt0.o]
+        collapse obj [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../default-manifest.o] ==> [/usr/lib/default-manifest.o]
+        collapse library dir [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0] ==> [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0]
+        collapse library dir [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../../../x86_64-pc-cygwin/lib] ==> [/usr/x86_64-pc-cygwin/lib]
+        collapse library dir [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/../../..] ==> [/usr/lib]
+        collapse library dir [/usr/lib] ==> [/usr/lib]
+        implicit libs: [gcc_s;gcc;msys-2.0;advapi32;shell32;user32;kernel32;gcc_s;gcc]
+        implicit objs: [/usr/lib/crt0.o;/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/crtbegin.o;/usr/lib/default-manifest.o;/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/crtend.o]
+        implicit dirs: [/usr/lib/gcc/x86_64-pc-cygwin/16.2.0;/usr/x86_64-pc-cygwin/lib;/usr/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Utils/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the C compiler's linker: "/usr/x86_64-pc-cygwin/bin/ld" "-v"
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Utils/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the C compiler's linker: "/usr/x86_64-pc-cygwin/bin/ld" "-V"
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Utils/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "C:/Utils/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the C compiler's linker: "/usr/x86_64-pc-cygwin/bin/ld" "--version"
+      
+...

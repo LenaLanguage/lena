@@ -1,0 +1,15 @@
+import console as *
+
+main():nil {
+    let values:i32[] = {12, 3, 4, 14145}
+    let rows:i32[][*] = {{1, 2, 3}, {4, 5, 6}}
+    let columns:i32[*][] = {{1, 2}, {3, 4}}
+
+    rows.resize(3)
+    columns[0].resize(5)
+
+    let text:char[*] = "lala"
+    text.resize(10)
+    let n = text.size()
+    println("Size: @{n}")
+}

@@ -1,0 +1,4 @@
+# Draft. M rows, N columns.
+matrix~(T, M, N) = struct {
+    private elements:T[N][M]
+}

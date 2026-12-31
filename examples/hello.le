@@ -1,0 +1,5 @@
+import console as *
+
+main():nil {
+    println("Привет, Лена!")
+}

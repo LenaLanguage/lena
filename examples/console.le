@@ -1,0 +1,14 @@
+import console as *
+
+product(a:i32, b:i32):i32 {
+    return a * b
+}
+
+main():nil {
+    let a:i32, b:i32
+    a, b = input("Enter two numbers: ")
+    let pair:(i32, i32)
+    pair = a, b
+    let result = product(a, b)
+    println("Product: @{result}")
+}

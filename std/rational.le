@@ -1,0 +1,125 @@
+# Reduced fractions. The numerator stores the magnitude, negative is 0 or 1.
+# ANCHOR: literal
+rational = struct {
+    numerator:u64
+    denominator:u64
+    negative:u8
+
+    materialize(n:@Lena::integer "//" d:@Lena::integer):self {
+        if (d == 0) {
+            @Lena::error("denominator cannot be zero")
+        }
+
+        let a = n
+        let b = d
+        let r = 0
+        do {
+            r = a % b
+            a = b
+            b = r
+        } while (b != 0)
+
+        return {
+            numerator = n / a,
+            denominator = d / a,
+            negative = 0
+        }
+    }
+}
+
+# ANCHOR_END: literal
+
+# Precondition: b is nonzero.
+gcd(a:u64, b:u64):u64 {
+    let r:u64
+    do {
+        r = a % b
+        a = b
+        b = r
+    } while (b != 0)
+    return a
+}
+
+checked_product(a:u64, b:u64):u64 {
+    let limit:u64 = 18446744073709551615
+    if (b > 0) {
+        @Lena::require(a <= limit / b)
+    }
+    return a * b
+}
+
+# Use a common denominator and cancel any common factor before forming it.
+combine_fraction(x:rational, y:rational, subtract:u8):rational {
+    let g = gcd(x.denominator, y.denominator)
+    let left_scale = y.denominator / g
+    let right_scale = x.denominator / g
+    let a = checked_product(x.numerator, left_scale)
+    let b = checked_product(y.numerator, right_scale)
+    let sign = x.negative
+    let opposite = (x.negative + y.negative + subtract) % 2
+    let n:u64
+    let limit:u64 = 18446744073709551615
+
+    if (opposite > 0) {
+        if (b > a) {
+            n = b - a
+            sign = 1 - sign
+        } else {
+            n = a - b
+        }
+    } else {
+        @Lena::require(a <= limit - b)
+        n = a + b
+    }
+
+    if (n > 0) {
+        g = gcd(n, g)
+    } else {
+        sign = 0
+    }
+    let d = checked_product(right_scale, y.denominator / g)
+    return { numerator = n / g, denominator = d, negative = sign }
+}
+
+# ANCHOR: operators
+operator +(x:rational, y:rational):rational {
+    return combine_fraction(x, y, 0)
+}
+
+operator -(x:rational, y:rational):rational {
+    return combine_fraction(x, y, 1)
+}
+
+# ANCHOR_END: operators
+
+operator *(x:rational, y:rational):rational {
+    let a = gcd(x.numerator, y.denominator)
+    let b = gcd(y.numerator, x.denominator)
+    let n = checked_product(x.numerator / a, y.numerator / b)
+    let d = checked_product(x.denominator / b, y.denominator / a)
+    let sign:u8
+    if (n > 0) {
+        sign = (x.negative + y.negative) % 2
+    }
+    return { numerator = n, denominator = d, negative = sign }
+}
+
+operator /(x:rational, y:rational):rational {
+    @Lena::require(y.numerator != 0)
+    let inverse:rational = {
+        numerator = y.denominator,
+        denominator = y.numerator,
+        negative = y.negative
+    }
+    return x * inverse
+}
+
+# ANCHOR: display
+overload println(x:rational):nil {
+    if (x.negative > 0) { putchar(45) }
+    print(x.numerator)
+    putchar(47)
+    putchar(47)
+    println(x.denominator)
+}
+# ANCHOR_END: display

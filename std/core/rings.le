@@ -1,0 +1,20 @@
+# Proposed syntax. N >= 1. Each type declaration creates a distinct type.
+residue2~N = type @LLVM::int(N) {
+    const ZERO:self = 0
+    const ONE:self = 1
+    const DEFAULT:self = ZERO
+
+    operator +(a:self, b:self):self { return @LLVM::add(a, b) }
+    operator -(a:self, b:self):self { return @LLVM::sub(a, b) }
+    operator *(a:self, b:self):self { return @LLVM::mul(a, b) }
+}
+
+mask~N = type @LLVM::int(N) {
+    const ZERO:self = 0
+    const ONE:self = 2 ** N - 1
+    const DEFAULT:self = ZERO
+
+    operator +(a:self, b:self):self { return @LLVM::xor(a, b) }
+    operator -(a:self, b:self):self { return @LLVM::xor(a, b) }
+    operator *(a:self, b:self):self { return @LLVM::and(a, b) }
+}

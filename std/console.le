@@ -1,0 +1,110 @@
+import str as *
+
+# Private representations for unsigned formatting.
+word = type @LLVM::int(64) {
+    operator *(a:self, b:self):self { return @LLVM::mul(a, b) }
+    operator +(a:self, b:self):self { return @LLVM::add(a, b) }
+    operator -(a:self, b:self):self { return @LLVM::sub(a, b) }
+    operator /(a:self, b:self):self { return @LLVM::udiv(a, b) }
+    operator %(a:self, b:self):self { return @LLVM::urem(a, b) }
+}
+
+byte = type @LLVM::int(8) {
+    const DEFAULT:self = 0
+}
+
+print(n:word):nil {
+    let buf:byte[20]
+    let pos:word = 20
+
+    do {
+        pos = pos - 1
+        buf[pos] = byte(n % 10 + 48)
+        n = n / 10
+    } while (n != 0)
+
+    @Windows::write(buf, pos)
+}
+
+# Encode one Unicode scalar. Replace invalid input with U+FFFD.
+putchar(n:word):nil {
+    let buf:byte[4]
+    let pos:word = 3
+    let ceiling:word = 57344
+    if (n > 1114111) { n = 65533 }
+    if (n > 55295) {
+        if (ceiling > n) { n = 65533 }
+    }
+    buf[3] = byte(n)
+    if (n > 127) {
+        pos = 2
+        buf[3] = byte(n % 64 + 128)
+        buf[2] = byte(n / 64 + 192)
+    }
+    if (n > 2047) {
+        pos = 1
+        buf[2] = byte(n / 64 % 64 + 128)
+        buf[1] = byte(n / 4096 + 224)
+    }
+    if (n > 65535) {
+        pos = 0
+        buf[1] = byte(n / 4096 % 64 + 128)
+        buf[0] = byte(n / 262144 + 240)
+    }
+    @Windows::write(buf, pos)
+}
+
+println(n:word):nil {
+    print(n)
+    let newline:byte[2]
+    newline[0] = 13
+    newline[1] = 10
+    @Windows::write(newline, 0)
+}
+
+# ANCHOR: text_output
+overload print(s:str):nil {
+    let data = @LLVM::extract(s, 0)
+    let bytes = @LLVM::extract(s, 1)
+    @Windows::write(data, bytes)
+}
+
+overload println(s:str):nil {
+    print(s)
+    let newline:str = "\r\n"
+    print(newline)
+}
+# ANCHOR_END: text_output
+
+# Decimal input. The caller supplies the positive and negative magnitude limits.
+read_decimal~T(positive:T, negative:T):T {
+    let c:T = @Windows::read()
+    let n:T = 0
+    let minus:T = 0
+    let limit:T = positive
+    let digit:T = 0
+    let ten:T = 10
+
+    while (c <= 32) {
+        c = @Windows::read()
+    }
+    if (c == 45) {
+        @Lena::require(negative != 0)
+        limit = negative
+        minus = 1
+        c = @Windows::read()
+    } else if (c == 43) {
+        c = @Windows::read()
+    }
+    do {
+        digit = c - 48
+        @Lena::require(digit <= 9)
+        @Lena::require(digit <= limit)
+        @Lena::require(n <= (limit - digit) / ten)
+        n = n * ten + digit
+        c = @Windows::read()
+    } while (c >= 48 and c <= 57)
+    if (c != 256) { @Lena::require(c <= 32) }
+    if (minus == 1) { n = 0 - n }
+    return n
+}

@@ -1,0 +1,28 @@
+import console as *
+
+main():nil {
+    let values:u32[] = {10, 20, 30, 40, 50}
+    let total:u32
+
+    for (value = values by 2) {
+        total = total + value
+    }
+
+    if (total > 90) {
+        println("Больше")
+    } else if (total == 90) {
+        println("Ровно @{total}")
+    } else {
+        println("Меньше")
+    }
+
+    while (total > 30) {
+        total = total - 30
+    }
+
+    do {
+        total = total - 10
+    } while (total != 0)
+
+    println(total)
+}

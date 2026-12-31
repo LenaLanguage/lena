@@ -1,0 +1,3 @@
+C:/lena_new/lena/build/CMakeFiles/lena.dir
+C:/lena_new/lena/build/CMakeFiles/edit_cache.dir
+C:/lena_new/lena/build/CMakeFiles/rebuild_cache.dir

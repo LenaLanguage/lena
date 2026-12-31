@@ -1,0 +1,16 @@
+import console as *
+import rational as *
+
+show(x:rational):nil {
+    print(x.numerator)
+    putchar(47)
+    println(x.denominator)
+}
+
+main():nil {
+    let a:rational = 3//4
+    let b = 120//160
+    show(a)
+    show(b)
+    show(0//9)
+}

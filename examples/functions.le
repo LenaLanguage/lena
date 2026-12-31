@@ -1,0 +1,22 @@
+import console as *
+
+bits = mask~17
+
+combine~T(a:T, b:T, c:T):T {
+    return a * b + c
+}
+
+show(a:u17, b:bits):nil {
+    println(a)
+    println(b)
+}
+
+main():nil {
+    show(combine~u17(5, 3, 1), combine~bits(5, 3, 1))
+    let letter:char = 'Л'
+    putchar(letter)
+    putchar('е')
+    putchar('н')
+    putchar('а')
+    putchar(10)
+}

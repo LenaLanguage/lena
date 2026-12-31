@@ -1,0 +1,31 @@
+range~T = struct {
+    begin:T
+    end:T
+    exclusive:bool
+
+    materialize(a:@Lena::integer ".." b:@Lena::integer):self {
+        return { begin = a, end = b, exclusive = 0 }
+    }
+
+    materialize(a:@Lena::integer "..." b:@Lena::integer):self {
+        return { begin = a, end = b, exclusive = 1 }
+    }
+}
+
+operator on~T(x:T, r:range~T):bool {
+    let last:bool
+    if (r.exclusive == 1) {
+        last = x < r.end
+    } else {
+        last = x <= r.end
+    }
+    return x >= r.begin and last
+}
+
+operator in~T(x:T, const values:T[]):bool {
+    let found:bool
+    for (item = values) {
+        if (item == x) { found = 1 }
+    }
+    return found
+}

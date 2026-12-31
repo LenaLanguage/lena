@@ -1,0 +1,20 @@
+[
+{
+  "directory": "C:/lena_new/lena/build",
+  "command": "C:\\Utils\\msys64\\usr\\bin\\clang.exe -DSTD_PATH=\\\"C:/lena_new/lena/std\\\" -g -std=c11 -Wall -Wextra -Wpedantic -o CMakeFiles\\lena.dir\\src\\lena.c.obj -c C:\\lena_new\\lena\\src\\lena.c",
+  "file": "C:\\lena_new\\lena\\src\\lena.c",
+  "output": "CMakeFiles\\lena.dir\\src\\lena.c.obj"
+},
+{
+  "directory": "C:/lena_new/lena/build",
+  "command": "C:\\Utils\\msys64\\usr\\bin\\clang.exe -DSTD_PATH=\\\"C:/lena_new/lena/std\\\" -g -std=c11 -Wall -Wextra -Wpedantic -o CMakeFiles\\lena.dir\\src\\backend.c.obj -c C:\\lena_new\\lena\\src\\backend.c",
+  "file": "C:\\lena_new\\lena\\src\\backend.c",
+  "output": "CMakeFiles\\lena.dir\\src\\backend.c.obj"
+},
+{
+  "directory": "C:/lena_new/lena/build",
+  "command": "C:\\Utils\\msys64\\usr\\bin\\clang.exe -DSTD_PATH=\\\"C:/lena_new/lena/std\\\" -g -std=c11 -Wall -Wextra -Wpedantic -o CMakeFiles\\lena.dir\\src\\win64.c.obj -c C:\\lena_new\\lena\\src\\win64.c",
+  "file": "C:\\lena_new\\lena\\src\\win64.c",
+  "output": "CMakeFiles\\lena.dir\\src\\win64.c.obj"
+}
+]

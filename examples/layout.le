@@ -1,0 +1,11 @@
+import console as *
+
+point = type @LLVM::struct(u17, u17) {}
+
+main():nil {
+    let origin = @LLVM::zero(point)
+    let along = @LLVM::insert(origin, 12, 0)
+    let p = @LLVM::insert(along, 7, 1)
+    println(@LLVM::extract(origin, 0))
+    println(@LLVM::extract(p, 0) + @LLVM::extract(p, 1))
+}

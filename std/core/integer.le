@@ -1,0 +1,17 @@
+# Draft. N is a positive compile-time integer.
+integer~N = type @LLVM::int(N) {
+    const BITS = N
+    const DEFAULT:self = 0
+    const MIN:self = -(2 ** (N - 1))
+    const MAX:self = 2 ** (N - 1) - 1
+}
+
+unsigned~N = type @LLVM::int(N) {
+    const BITS = N
+    const DEFAULT:self = 0
+    const MIN:self = 0
+    const MAX:self = 2 ** N - 1
+}
+
+i32 = integer~32
+u17 = unsigned~17

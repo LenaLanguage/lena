@@ -1,0 +1,15 @@
+import console as *
+
+bits = mask~17
+
+main():nil {
+    let a:u17 = 5
+    let b:u17 = 3
+    let x:bits = 5
+    let y:bits = 3
+
+    println(a + b)
+    println(x + y)
+    println(a * b)
+    println(x * y)
+}
